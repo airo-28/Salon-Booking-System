@@ -221,7 +221,7 @@ $rootPath = "./";
                             </button>
                         </div>
                     </div>
-                    <div class="swiper-slide" style="background-image: url('assets/images/gallery/slide2.png')">
+                    <div class="swiper-slide" style="background-image: url('assets/images/gallery/second.png')">
                         <div class="slide-content container">
                             <h1 class="display-3 mb-4">Premium <span class="highlight">Wellness</span> Care</h1>
                             <p class="lead mb-4">Reveal your <span class="emphasize">true radiance</span></p>
@@ -242,13 +242,13 @@ $rootPath = "./";
             <div class="container py-5">
                 <div class="text-center mb-5">
                     <h2 class="display-5 mb-3">Signature <span class="highlight">Services</span></h2>
-                    <p class="lead text-muted">Indulge in our carefully curated beauty experiences, crafted by <span class="emphasize">award-winning</span> specialists</p>
+                    <p class="lead text-muted">Experience in our expertly crafted beauty treatments, delivered with <span class="emphasize">precision and care</span> by dedicated professionals</p>
                 </div>
 
                 <div class="row g-4 row-eq-height">
                     <div class="col-md-4">
                         <div class="service-card">
-                            <img src="assets/images/services/hair.png" class="img-fluid" alt="Luxury Hair Care">
+                            <img src="assets/images/services/buhok.png" class="img-fluid" alt="Luxury Hair Care">
                             <div class="card-overlay">
                                 <h3>Coiffure <span class="highlight">Excellence</span></h3>
                                 <p>Precision cutting • Color mastery • Extension artistry</p>
@@ -258,7 +258,7 @@ $rootPath = "./";
                     </div>
                     <div class="col-md-4">
                         <div class="service-card">
-                            <img src="assets/images/services/waxing.png" class="img-fluid" alt="Professional Waxing">
+                            <img src="assets/images/services/wax.png" class="img-fluid" alt="Professional Waxing">
                             <div class="card-overlay">
                                 <h3>Silk<span class="highlight">Skin</span> Waxing</h3>
                                 <p>Expert techniques • Premium products • Lasting smoothness</p>
@@ -268,10 +268,10 @@ $rootPath = "./";
                     </div>
                     <div class="col-md-4">
                         <div class="service-card">
-                            <img src="assets/images/services/skincare.jpg" class="img-fluid" alt="Advanced Skincare">
+                            <img src="assets/images/services/skincare.png" class="img-fluid" alt="Advanced Skincare">
                             <div class="card-overlay">
                                 <h3>Derma<span class="highlight">Glow</span> Therapy</h3>
-                                <p>Clinical facials • LED treatments • Custom regimens</p>
+                                <p>Refreshing facials • Personalized skincare • Nourishing treatments</p>
                                 <a href="#" class="btn btn-premium btn-sm">Explore</a>
                             </div>
                         </div>
@@ -286,13 +286,13 @@ $rootPath = "./";
                 <div class="row align-items-center">
                     <div class="col-lg-6 mb-5 mb-lg-0">
                         <div class="frame-decoration">
-                            <img src="assets/images/about/salon.jpg" class="img-fluid rounded-3" alt="Salon Interior">
+                            <img src="assets/images/about/salon.png" class="img-fluid rounded-3" alt="Salon Interior">
                         </div>
                     </div>
                     <div class="col-lg-6">
                         <h2 class="display-5 mb-4">Our <span class="highlight">Legacy</span></h2>
-                        <p class="lead text-muted">Established in 2010 by Master Stylist Gwendolyn Pierce, our salon has evolved from a quaint atelier to a <span class="emphasize">AAA-rated beauty destination</span>, recognized by Vogue Beauty Awards for three consecutive years.</p>
-                        <p class="text-muted">Our team of <span class="emphasize">22 certified experts</span> combines cutting-edge techniques with timeless traditions, delivering personalized beauty solutions in our 5,000 sq ft luxury space.</p>
+                        <p class="lead text-muted">Established in 2010 by Master Stylist Gwendolyn Peralta, our salon has evolved from a quaint atelier to a <span class="emphasize">AAA-rated beauty destination</span>, recognized by Vogue Beauty Awards for three consecutive years.</p>
+                        <p class="text-muted">Our team of <span class="emphasize">4 certified experts</span> combines cutting-edge techniques with timeless traditions, delivering personalized beauty solutions in our 5,000 sq ft luxury space.</p>
                         <a href="#" class="btn btn-premium">
                             <i class="fas fa-history me-2"></i>Discover More
                         </a>
