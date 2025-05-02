@@ -212,7 +212,7 @@ $rootPath = "./";
         <section class="hero-section">
             <div class="swiper hero-swiper">
                 <div class="swiper-wrapper">
-                    <div class="swiper-slide" style="background-image: url('assets/images/gallery/slide1.jpg')">
+                    <div class="swiper-slide" style="background-image: url('assets/images/gallery/slide1.png')">
                         <div class="slide-content container">
                             <h1 class="display-3 mb-4">Experience <span class="highlight">Luxury Beauty</span></h1>
                             <p class="lead mb-4">Where <span class="emphasize">artistry</span> meets <span class="emphasize">innovation</span></p>
