@@ -1,6 +1,6 @@
 <?php
-// index.php (self-contained)
 $pageTitle = "Home";
+include __DIR__ . '/assets/partials/header.php';
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -192,24 +192,6 @@ $pageTitle = "Home";
 </head>
 
 <body>
-
-    <nav class="navbar navbar-expand-lg fixed-top">
-        <div class="container">
-            <a class="navbar-brand" href="#">Gwen's Salon</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#">Services</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#">About</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
-                </ul>
-            </div>
-        </div>
-    </nav>
-
     <main>
         <!-- Hero -->
         <section class="hero-section">
@@ -290,52 +272,12 @@ $pageTitle = "Home";
                         <p class="text-muted">Our team of <span class="emphasize">4 certified experts</span> combines
                             cutting-edge techniques with timeless traditions in our 5,000 sq ft luxury space.</p>
                         <a href="#" class="btn btn-premium" data-aos="flip-up" data-aos-delay="400"><i
-                                class="fas fa-history me-2"></i>Discover More</a>
+                                class="fas fa-history me-2" href = 'about.php'></i>Discover More</a>
                     </div>
                 </div>
             </div>
         </section>
     </main>
-
-    <!-- Footer -->
-    <footer class="bg-dark text-light pt-5 pb-3">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-3" data-aos="fade-up">
-                    <h5>About Gwen's</h5>
-                    <p>Luxury salon since 2010. AAA-rated beauty destination.</p>
-                </div>
-                <div class="col-md-3" data-aos="fade-up" data-aos-delay="200">
-                    <h5>Quick Links</h5>
-                    <ul class="list-unstyled">
-                        <li><a href="#" class="text-light">Home</a></li>
-                        <li><a href="#" class="text-light">Services</a></li>
-                        <li><a href="#" class="text-light">Book</a></li>
-                        <li><a href="#" class="text-light">Contact</a></li>
-                    </ul>
-                </div>
-                <div class="col-md-3" data-aos="fade-up" data-aos-delay="400">
-                    <h5>Contact</h5>
-                    <p>123 Beauty Avenue<br>New York, NY 10001</p>
-                    <p>Phone: (212) 555-1234<br>Email: contact@gwensalon.com</p>
-                </div>
-                <div class="col-md-3" data-aos="fade-up" data-aos-delay="600">
-                    <h5>Newsletter</h5>
-                    <form>
-                        <div class="mb-3"><input type="email" class="form-control" placeholder="Email address"></div>
-                        <button type="submit" class="btn btn-premium btn-sm w-100">Subscribe</button>
-                    </form>
-                    <div class="social-links mt-3">
-                        <a href="#" class="text-light me-3"><i class="fab fa-instagram"></i></a>
-                        <a href="#" class="text-light me-3"><i class="fab fa-facebook"></i></a>
-                        <a href="#" class="text-light me-3"><i class="fab fa-tiktok"></i></a>
-                    </div>
-                </div>
-            </div>
-            <div class="text-center mt-4"><small>&copy; <?php echo date('Y'); ?> Gwen's Salon. All Rights
-                    Reserved.</small></div>
-        </div>
-    </footer>
 
     <!-- JS Libraries -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
@@ -346,5 +288,7 @@ $pageTitle = "Home";
         new Swiper('.hero-swiper', { effect: 'coverflow', grabCursor: true, centeredSlides: true, slidesPerView: 'auto', coverflowEffect: { rotate: 20, stretch: 0, depth: 300, modifier: 1, slideShadows: true }, pagination: { el: '.swiper-pagination', clickable: true }, navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' }, autoplay: { delay: 5000, disableOnInteraction: false }, loop: true, speed: 1000 });
     </script>
 </body>
+
+<?php include __DIR__ . '/assets/partials/footer.php'; ?>
 
 </html>
