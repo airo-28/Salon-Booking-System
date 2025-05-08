@@ -16,6 +16,9 @@ include __DIR__ . '/assets/partials/header.php';
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Merriweather:wght@400;700&family=Lato:wght@300;400;700&display=swap"
+        rel="stylesheet">
     <style>
         /* inline same core styles from index */
         :root {
@@ -23,6 +26,69 @@ include __DIR__ . '/assets/partials/header.php';
             --secondary: #7B1FA2;
             --accent: #E040FB;
             --gold: #FFD700;
+        }
+
+        /* Add this under your existing :root variables */
+        .navbar {
+            background: rgba(255, 255, 255, 0.98) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5rem;
+            color: var(--primary) !important;
+            letter-spacing: 2px;
+        }
+
+        .nav-link {
+            color: var(--primary) !important;
+            font-weight: 500;
+            position: relative;
+            margin: 0 1rem !important;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Mobile Menu */
+        @media (max-width: 991px) {
+            .navbar-collapse {
+                background: rgba(255, 255, 255, 0.98);
+                padding: 1rem;
+                margin-top: 1rem;
+                border-radius: 10px;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            }
         }
 
         body {
@@ -203,7 +269,8 @@ include __DIR__ . '/assets/partials/header.php';
                     <div class="col-md-4" data-aos="zoom-in" data-aos-delay="150">
                         <img src="assets/images/teams/hairstylist.jpg" alt="Airo Parondo" class="team-img mb-3">
                         <h5 class="fw-bold">Airo Parondo</h5>
-                        <p class="text-muted">Hairstyle Specialist — precise cuts, layered color, and vibrant results.
+                        <p class="text-muted">Hairstyle Specialist — <span class="text-purple">precise cuts,
+                            </span>layered color, and <span class="text-gold">vibrant results</span>.
                         </p>
                     </div>
                     <div class="col-md-4" data-aos="zoom-in" data-aos-delay="300">
@@ -230,6 +297,18 @@ include __DIR__ . '/assets/partials/header.php';
     <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
     <script>
         window.addEventListener('load', () => AOS.init({ once: true, duration: 800 }));
+    </script>
+
+    <script>
+        // Header Scroll Effect
+        window.addEventListener('scroll', function () {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.1)';
+            } else {
+                navbar.style.boxShadow = '0 2px 15px rgba(0, 0, 0, 0.1)';
+            }
+        });
     </script>
 </body>
 

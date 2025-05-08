@@ -17,7 +17,9 @@ include __DIR__ . '/assets/partials/header.php';
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="https://unpkg.com/swiper@8/swiper-bundle.min.css">
     <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
-
+    <link
+        href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Merriweather:wght@400;700&family=Lato:wght@300;400;700&display=swap"
+        rel="stylesheet">
     <style>
         /* Core Styles */
         :root {
@@ -25,6 +27,69 @@ include __DIR__ . '/assets/partials/header.php';
             --secondary: #7B1FA2;
             --accent: #E040FB;
             --gold: #FFD700;
+        }
+
+        /* Add this under your existing :root variables */
+        .navbar {
+            background: rgba(255, 255, 255, 0.98) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5rem;
+            color: var(--primary) !important;
+            letter-spacing: 2px;
+        }
+
+        .nav-link {
+            color: var(--primary) !important;
+            font-weight: 500;
+            position: relative;
+            margin: 0 1rem !important;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Mobile Menu */
+        @media (max-width: 991px) {
+            .navbar-collapse {
+                background: rgba(255, 255, 255, 0.98);
+                padding: 1rem;
+                margin-top: 1rem;
+                border-radius: 10px;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            }
         }
 
         body {
@@ -339,17 +404,23 @@ include __DIR__ . '/assets/partials/header.php';
                     ];
                     foreach ($services as $i => $s) {
                         echo "<div class='col-md-4' data-aos='zoom-in' data-aos-delay='" . ($i * 200) . "'>
-                  <div class='service-card'>
-                    <img src='assets/images/services/{$s['img']}' class='img-fluid' alt=''>
-                    <div class='card-overlay'>
-                      <h3>{$s['title']}</h3>
-                      <p>{$s['desc']}</p>
-                      <a href='#' class='btn btn-premium btn-sm'>Explore</a>
-                    </div>
-                  </div>
-                </div>";
+              <div class='service-card'>
+                <img src='assets/images/services/{$s['img']}' class='img-fluid' alt=''>
+                <div class='card-overlay'>
+                  <h3>{$s['title']}</h3>
+                  <p>{$s['desc']}</p>
+                </div>
+              </div>
+            </div>";
                     }
                     ?>
+                </div>
+
+                <!-- Add this new button section -->
+                <div class="text-center mt-5" data-aos="fade-up" data-aos-delay="400">
+                    <a href="services.php" class="btn btn-premium btn-lg">
+                        <i class="fas fa-spa me-2"></i>View All Services
+                    </a>
                 </div>
             </div>
         </section>
@@ -386,7 +457,17 @@ include __DIR__ . '/assets/partials/header.php';
         window.addEventListener('load', () => { AOS.init({ once: true, duration: 800 }); });
         new Swiper('.hero-swiper', { effect: 'coverflow', grabCursor: true, centeredSlides: true, slidesPerView: 'auto', coverflowEffect: { rotate: 20, stretch: 0, depth: 300, modifier: 1, slideShadows: true }, pagination: { el: '.swiper-pagination', clickable: true }, navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' }, autoplay: { delay: 5000, disableOnInteraction: false }, loop: true, speed: 1000 });
     </script>
-
+    <script>
+        // Header Scroll Effect
+        window.addEventListener('scroll', function () {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.1)';
+            } else {
+                navbar.style.boxShadow = '0 2px 15px rgba(0, 0, 0, 0.1)';
+            }
+        });
+    </script>
 </body>
 
 <?php include __DIR__ . '/assets/partials/footer.php'; ?>
