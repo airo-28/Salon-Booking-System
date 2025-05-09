@@ -3,11 +3,10 @@ $pageTitle = "Manage Employees";
 ?>
 
 <div class="main-wrapper">
-    <?php include 'includes/header.php'; ?>
     
     <div class="main-content p-4">
         <div class="d-flex justify-content-between align-items-center mb-4">
-            <h1><i class="fas fa-users me-2"></i>Employee Management</h1>
+            <h1><i class="fas fa-boxes me-2"></i>Employee Management</h1>
             <button class="btn btn-primary"><i class="fas fa-plus me-2"></i>Add Employee</button>
         </div>
 
@@ -17,24 +16,20 @@ $pageTitle = "Manage Employees";
                     <table class="table table-hover">
                         <thead>
                             <tr>
+                                <th>Employee ID</th>
                                 <th>Name</th>
-                                <th>Position</th>
+                                <th>Role</th>
                                 <th>Contact</th>
-                                <th>Schedule</th>
                                 <th>Actions</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <!-- Sample Data -->
-                            <tr>
-                                <td>Sarah Johnson</td>
-                                <td>Senior Stylist</td>
-                                <td>sarah@salon.com</td>
-                                <td>Mon-Fri 9am-5pm</td>
-                                <td>
-                                    <button class="btn btn-sm btn-outline-primary"><i class="fas fa-edit"></i></button>
-                                    <button class="btn btn-sm btn-outline-danger"><i class="fas fa-trash"></i></button>
-                                </td>
+                                <tr><td>101</td><td>Alice Brown</td><td>Stylist</td><td>111-222-3333</td></tr>
+                                <tr><td>102</td><td>Bob Green</td><td>Receptionist</td><td>444-555-6666</td></tr>
+                                <!-- <td>
+                                    <button class="btn btn-sm btn-outline-primary">Update</button>
+                                    <button class="btn btn-sm btn-outline-danger">Delete</button>
+                                </td> -->
                             </tr>
                         </tbody>
                     </table>

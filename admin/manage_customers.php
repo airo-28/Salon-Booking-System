@@ -1,14 +1,12 @@
 <?php
 $pageTitle = "Manage Customers";
 ?>
-<link href="css/styles.css" rel="stylesheet">
-<div class="main-wrapper">
-    <?php include 'includes/header.php'; ?>
-    
 
+<div class="main-wrapper">
+    
     <div class="main-content p-4">
         <div class="d-flex justify-content-between align-items-center mb-4">
-            <h1><i class="fas fa-user-friends me-2"></i>Customer Management</h1>
+            <h1><i class="fas fa-boxes me-2"></i>Customer Management</h1>
             <button class="btn btn-primary"><i class="fas fa-plus me-2"></i>Add Customer</button>
         </div>
 
@@ -18,23 +16,20 @@ $pageTitle = "Manage Customers";
                     <table class="table table-hover">
                         <thead>
                             <tr>
+                                <th>Customer ID</th>
                                 <th>Name</th>
-                                <th>Contact</th>
-                                <th>Last Visit</th>
-                                <th>Preferences</th>
+                                <th>Email</th>
+                                <th>Phone</th>
                                 <th>Actions</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <tr>
-                                <td>Emily Rodriguez</td>
-                                <td>emily@email.com</td>
-                                <td>2023-07-15</td>
-                                <td>Hair Coloring</td>
-                                <td>
-                                    <button class="btn btn-sm btn-outline-primary"><i class="fas fa-edit"></i></button>
-                                    <button class="btn btn-sm btn-outline-danger"><i class="fas fa-trash"></i></button>
-                                </td>
+                                <tr><td>1</td><td>John Doe</td><td>john@example.com</td><td>123-456-7890</td></tr>
+                                <tr><td>2</td><td>Jane Smith</td><td>jane@example.com</td><td>555-123-4567</td></tr>
+                                <!-- <td>
+                                    <button class="btn btn-sm btn-outline-primary">Update</button>
+                                    <button class="btn btn-sm btn-outline-danger">Delete</button>
+                                </td> -->
                             </tr>
                         </tbody>
                     </table>
@@ -43,3 +38,5 @@ $pageTitle = "Manage Customers";
         </div>
     </div>
 </div>
+
+<?php include 'includes/footer.php'; ?>

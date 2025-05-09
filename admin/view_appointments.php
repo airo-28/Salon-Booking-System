@@ -3,7 +3,6 @@ $pageTitle = "View Appointments";
 ?>
 
 <div class="main-wrapper">
-    <?php include 'includes/header.php'; ?>
     
     <div class="main-content p-4">
         <h1 class="mb-4"><i class="fas fa-calendar-alt me-2"></i>Appointments</h1>

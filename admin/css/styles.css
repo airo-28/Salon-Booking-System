@@ -7,9 +7,10 @@
 }
 
 .admin-wrapper {
-    margin-top: 76px;
+    margin-top: 55px;
     display: flex;
     min-height: calc(100vh - 76px);
+    background: #f8f9fa;
 }
 
 .sidebar {
@@ -22,11 +23,12 @@
     overflow-y: auto;
 }
 
+
 .admin-content {
     flex: 1;
     margin-left: 280px;
     padding: 30px;
-    background: #f8f9fa;
+    transition: margin 0.3s;
 }
 
 .stat-card {
@@ -42,7 +44,7 @@
 }
 
 .navbar-brand .brand-text {
-    color: var(--primary-color) !important;
+    color: v#4A148C !important;
     font-family: 'Great Vibes', cursive;
     font-weight: 600;
     font-size: 1.5rem;
@@ -52,7 +54,7 @@
 }
 
 .nav-link {
-    color: var(--primary);
+    color: #4A148C;
     padding: 12px 25px;
     border-radius: 8px;
     margin: 4px 15px;
@@ -77,4 +79,11 @@
     .admin-content {
         margin-left: 0;
     }
+}
+
+.content-section {
+    display: none;
+}
+.content-section.active {
+    display: block;
 }
