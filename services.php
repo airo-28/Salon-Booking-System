@@ -13,6 +13,7 @@ if (file_exists($headerPath)) {
 
 // Service Data
 $hairstyles = [
+<<<<<<< Updated upstream
     ['img' => 'buhok1.png', 'title' => 'Premium Coloring', 'price' => '₱2,500', 'desc' => 'Expert color transformation'],
     ['img' => 'buhok2.png', 'title' => 'Bridal Styling', 'price' => '₱5,000', 'desc' => 'Complete bridal package'],
     ['img' => 'buhok3.png', 'title' => "Men's Grooming", 'price' => '₱800', 'desc' => 'Modern barbering'],
@@ -28,6 +29,23 @@ $waxing = [
     ['img' => 'waxing4.png', 'title' => 'Underarm Wax', 'price' => '₱600', 'desc' => 'Quick & smooth'],
     ['img' => 'waxing5.png', 'title' => "Men's Back Wax", 'price' => '₱1,200', 'desc' => 'Male grooming'],
     ['img' => 'waxing6.png', 'title' => 'Leg Wax Package', 'price' => '₱1,800', 'desc' => 'Full leg treatment'],
+=======
+    ['img' => 'color.png', 'title' => 'Premium Coloring', 'price' => '₱2,500', 'desc' => 'Expert color transformation'],
+    ['img' => 'bridal.png', 'title' => 'Bridal Styling', 'price' => '₱5,000', 'desc' => 'Complete bridal package'],
+    ['img' => 'mens.png', 'title' => "Men's Grooming", 'price' => '₱800', 'desc' => 'Modern barbering'],
+    ['img' => 'keratin.png', 'title' => 'Keratin Treatment', 'price' => '₱4,500', 'desc' => 'Smoothing therapy'],
+    ['img' => 'extension.png', 'title' => 'Hair Extensions', 'price' => '₱7,000', 'desc' => 'Premium installations'],
+    ['img' => 'root.png', 'title' => 'Root Touch-Up', 'price' => '₱1,200', 'desc' => 'Color maintenance'],
+];
+
+$waxing = [
+    ['img' => 'full.png', 'title' => 'Full Body Wax', 'price' => '₱2,800', 'desc' => 'Complete hair removal'],
+    ['img' => 'brazilian.png', 'title' => 'Brazilian Wax', 'price' => '₱1,500', 'desc' => 'Professional service'],
+    ['img' => 'facial.png', 'title' => 'Facial Waxing', 'price' => '₱800', 'desc' => 'Precision shaping'],
+    ['img' => 'underarm.png', 'title' => 'Underarm Wax', 'price' => '₱600', 'desc' => 'Quick & smooth'],
+    ['img' => 'back.png', 'title' => "Men's Back Wax", 'price' => '₱1,200', 'desc' => 'Male grooming'],
+    ['img' => 'leg.png', 'title' => 'Leg Wax Package', 'price' => '₱1,800', 'desc' => 'Full leg treatment'],
+>>>>>>> Stashed changes
 ];
 
 $skincare = [
@@ -272,6 +290,29 @@ $skincare = [
             transform: translateZ(0);
             backface-visibility: hidden;
         }
+
+        .modal-image-container {
+            height: 100%;
+            width: 100%;
+            overflow: hidden;
+            border-radius: 12px;
+            position: relative;
+        }
+
+        /* Add this to your existing CSS */
+        .modal-service-card img {
+            height: 250px;
+            /* Fixed height */
+            width: 100%;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .modal-service-card .col-md-4 {
+            height: 250px;
+            /* Match image height */
+            overflow: hidden;
+        }
     </style>
 </head>
 
@@ -406,9 +447,12 @@ $skincare = [
                                 <div class="col">
                                     <div class="modal-service-card p-3 h-100">
                                         <div class="row g-3 align-items-center">
+                                            <!-- In each modal-service-card div, update the image column to: -->
                                             <div class="col-md-4">
-                                                <img src="assets/images/services/<?= $s['img'] ?>" class="img-fluid rounded"
-                                                    alt="<?= $s['title'] ?>">
+                                                <div class="modal-image-container">
+                                                    <img src="assets/images/services/<?= $s['img'] ?>"
+                                                        class="img-fluid rounded" alt="<?= $s['title'] ?>">
+                                                </div>
                                             </div>
                                             <div class="col-md-8">
                                                 <h4 class="elegant-heading"><?= $s['title'] ?></h4>
@@ -445,9 +489,12 @@ $skincare = [
                                 <div class="col">
                                     <div class="modal-service-card p-3 h-100">
                                         <div class="row g-3 align-items-center">
+                                            <!-- In each modal-service-card div, update the image column to: -->
                                             <div class="col-md-4">
-                                                <img src="assets/images/services/<?= $s['img'] ?>" class="img-fluid rounded"
-                                                    alt="<?= $s['title'] ?>">
+                                                <div class="modal-image-container">
+                                                    <img src="assets/images/services/<?= $s['img'] ?>"
+                                                        class="img-fluid rounded" alt="<?= $s['title'] ?>">
+                                                </div>
                                             </div>
                                             <div class="col-md-8">
                                                 <h4 class="elegant-heading"><?= $s['title'] ?></h4>
@@ -484,9 +531,12 @@ $skincare = [
                                 <div class="col">
                                     <div class="modal-service-card p-3 h-100">
                                         <div class="row g-3 align-items-center">
+                                            <!-- In each modal-service-card div, update the image column to: -->
                                             <div class="col-md-4">
-                                                <img src="assets/images/services/<?= $s['img'] ?>" class="img-fluid rounded"
-                                                    alt="<?= $s['title'] ?>">
+                                                <div class="modal-image-container">
+                                                    <img src="assets/images/services/<?= $s['img'] ?>"
+                                                        class="img-fluid rounded" alt="<?= $s['title'] ?>">
+                                                </div>
                                             </div>
                                             <div class="col-md-8">
                                                 <h4 class="elegant-heading"><?= $s['title'] ?></h4>
