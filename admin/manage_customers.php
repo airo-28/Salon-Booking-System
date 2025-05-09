@@ -1,11 +1,11 @@
 <?php
 $pageTitle = "Manage Customers";
 ?>
-<?php include 'includes/header.php'; ?>
-
+<link href="css/styles.css" rel="stylesheet">
 <div class="main-wrapper">
     <?php include 'includes/header.php'; ?>
     
+
     <div class="main-content p-4">
         <div class="d-flex justify-content-between align-items-center mb-4">
             <h1><i class="fas fa-user-friends me-2"></i>Customer Management</h1>
@@ -43,5 +43,3 @@ $pageTitle = "Manage Customers";
         </div>
     </div>
 </div>
-
-<?php include 'includes/footer.php'; ?>

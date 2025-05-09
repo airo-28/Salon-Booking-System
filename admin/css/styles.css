@@ -1,0 +1,80 @@
+
+:root {
+    --primary: #4A148C;
+    --secondary: #7B1FA2;
+    --accent: #E040FB;
+    --gold: #FFD700;
+}
+
+.admin-wrapper {
+    margin-top: 76px;
+    display: flex;
+    min-height: calc(100vh - 76px);
+}
+
+.sidebar {
+    background: white;
+    width: 280px;
+    position: fixed;
+    left: 0;
+    height: calc(100vh - 76px);
+    box-shadow: 2px 0 15px rgba(0, 0, 0, 0.1);
+    overflow-y: auto;
+}
+
+.admin-content {
+    flex: 1;
+    margin-left: 280px;
+    padding: 30px;
+    background: #f8f9fa;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+}
+
+.navbar-brand .brand-text {
+    color: var(--primary-color) !important;
+    font-family: 'Great Vibes', cursive;
+    font-weight: 600;
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+
+    color: var(--primary);
+}
+
+.nav-link {
+    color: var(--primary);
+    padding: 12px 25px;
+    border-radius: 8px;
+    margin: 4px 15px;
+}
+
+.nav-link.active {
+    background: var(--primary);
+    color: white!important;
+}
+
+.dropdown-menu {
+    border: none;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+    .admin-content {
+        margin-left: 0;
+    }
+}

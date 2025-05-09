@@ -1,7 +1,6 @@
 <?php
 $pageTitle = "View Appointments";
 ?>
-<?php include 'includes/header.php'; ?>
 
 <div class="main-wrapper">
     <?php include 'includes/header.php'; ?>
