@@ -13,30 +13,30 @@ if (file_exists($headerPath)) {
 
 // Service Data
 $hairstyles = [
-    ['img' => 'hair1.png', 'title' => 'Premium Coloring', 'price' => '₱2,500', 'desc' => 'Expert color transformation'],
-    ['img' => 'hair2.png', 'title' => 'Bridal Styling', 'price' => '₱5,000', 'desc' => 'Complete bridal package'],
-    ['img' => 'hair3.png', 'title' => "Men's Grooming", 'price' => '₱800', 'desc' => 'Modern barbering'],
-    ['img' => 'hair4.png', 'title' => 'Keratin Treatment', 'price' => '₱4,500', 'desc' => 'Smoothing therapy'],
-    ['img' => 'hair5.png', 'title' => 'Hair Extensions', 'price' => '₱7,000', 'desc' => 'Premium installations'],
-    ['img' => 'hair6.png', 'title' => 'Root Touch-Up', 'price' => '₱1,200', 'desc' => 'Color maintenance'],
+    ['img' => 'buhok1.png', 'title' => 'Premium Coloring', 'price' => '₱2,500', 'desc' => 'Expert color transformation'],
+    ['img' => 'buhok2.png', 'title' => 'Bridal Styling', 'price' => '₱5,000', 'desc' => 'Complete bridal package'],
+    ['img' => 'buhok3.png', 'title' => "Men's Grooming", 'price' => '₱800', 'desc' => 'Modern barbering'],
+    ['img' => 'buhok4.png', 'title' => 'Keratin Treatment', 'price' => '₱4,500', 'desc' => 'Smoothing therapy'],
+    ['img' => 'buhok5.png', 'title' => 'Hair Extensions', 'price' => '₱7,000', 'desc' => 'Premium installations'],
+    ['img' => 'buhok6.png', 'title' => 'Root Touch-Up', 'price' => '₱1,200', 'desc' => 'Color maintenance'],
 ];
 
 $waxing = [
-    ['img' => 'wax1.png', 'title' => 'Full Body Wax', 'price' => '₱2,800', 'desc' => 'Complete hair removal'],
-    ['img' => 'wax2.png', 'title' => 'Brazilian Wax', 'price' => '₱1,500', 'desc' => 'Professional service'],
-    ['img' => 'wax3.png', 'title' => 'Facial Waxing', 'price' => '₱800', 'desc' => 'Precision shaping'],
-    ['img' => 'wax4.png', 'title' => 'Underarm Wax', 'price' => '₱600', 'desc' => 'Quick & smooth'],
-    ['img' => 'wax5.png', 'title' => "Men's Back Wax", 'price' => '₱1,200', 'desc' => 'Male grooming'],
-    ['img' => 'wax6.png', 'title' => 'Leg Wax Package', 'price' => '₱1,800', 'desc' => 'Full leg treatment'],
+    ['img' => 'waxing1.png', 'title' => 'Full Body Wax', 'price' => '₱2,800', 'desc' => 'Complete hair removal'],
+    ['img' => 'waxing2.png', 'title' => 'Brazilian Wax', 'price' => '₱1,500', 'desc' => 'Professional service'],
+    ['img' => 'waxing3.png', 'title' => 'Facial Waxing', 'price' => '₱800', 'desc' => 'Precision shaping'],
+    ['img' => 'waxing4.png', 'title' => 'Underarm Wax', 'price' => '₱600', 'desc' => 'Quick & smooth'],
+    ['img' => 'waxing5.png', 'title' => "Men's Back Wax", 'price' => '₱1,200', 'desc' => 'Male grooming'],
+    ['img' => 'waxing6.png', 'title' => 'Leg Wax Package', 'price' => '₱1,800', 'desc' => 'Full leg treatment'],
 ];
 
 $skincare = [
-    ['img' => 'skin1.png', 'title' => 'Luxury Facial', 'price' => '₱2,500', 'desc' => 'Anti-aging treatment'],
-    ['img' => 'skin2.png', 'title' => 'Acne Solution', 'price' => '₱1,800', 'desc' => 'Professional care'],
-    ['img' => 'skin3.png', 'title' => 'Chemical Peel', 'price' => '₱3,000', 'desc' => 'Skin renewal'],
-    ['img' => 'skin4.png', 'title' => 'Microdermabrasion', 'price' => '₱2,200', 'desc' => 'Exfoliation therapy'],
-    ['img' => 'skin5.png', 'title' => 'LED Therapy', 'price' => '₱1,500', 'desc' => 'Collagen boost'],
-    ['img' => 'skin6.png', 'title' => 'Bridal Glow', 'price' => '₱5,000', 'desc' => 'Pre-wedding package'],
+    ['img' => 'skincare1.png', 'title' => 'Luxury Facial', 'price' => '₱2,500', 'desc' => 'Anti-aging treatment'],
+    ['img' => 'skincare2.png', 'title' => 'Acne Solution', 'price' => '₱1,800', 'desc' => 'Professional care'],
+    ['img' => 'skincare3.png', 'title' => 'Chemical Peel', 'price' => '₱3,000', 'desc' => 'Skin renewal'],
+    ['img' => 'skincare4.png', 'title' => 'Microdermabrasion', 'price' => '₱2,200', 'desc' => 'Exfoliation therapy'],
+    ['img' => 'skincare5.png', 'title' => 'LED Therapy', 'price' => '₱1,500', 'desc' => 'Collagen boost'],
+    ['img' => 'skincare6.png', 'title' => 'Bridal Glow', 'price' => '₱5,000', 'desc' => 'Pre-wedding package'],
 ];
 ?>
 <!DOCTYPE html>
