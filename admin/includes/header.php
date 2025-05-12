@@ -1,8 +1,16 @@
+
 <?php
+if (!isset($_SESSION['user_id'])) {
+    header("Location: ../login.php");
+    exit();
+}
+
 $currentPage = basename($_SERVER['PHP_SELF']);
-$adminName = "Lily";
-$rootPath = (strpos($_SERVER['PHP_SELF'], '/admin/') !== false) ? '../' : '';
+$userName = $_SESSION['full_name'] ?? 'Admin';
+$isAdmin = strpos($_SERVER['PHP_SELF'], '/admin/') !== false;
+$rootPath = $isAdmin ? '../' : '';
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>

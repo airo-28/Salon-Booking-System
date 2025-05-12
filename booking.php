@@ -31,6 +31,11 @@ if (file_exists($headerPath)) {
     <link
         href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Merriweather:wght@400;700&family=Lato:wght@300;400;700&display=swap"
         rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+
+
+
     <style>
         :root {
             --primary: #4A148C;
@@ -229,7 +234,7 @@ if (file_exists($headerPath)) {
                                 <div class="price-display"><?php echo $servicePrice; ?></div>
                             </div>
 
-                            <form action="process-booking.php" method="POST">
+                            <form action="process_booking.php" method="POST">
                                 <input type="hidden" name="service_name" value="<?php echo $serviceName; ?>">
                                 <input type="hidden" name="service_price" value="<?php echo $servicePrice; ?>">
 
@@ -294,7 +299,35 @@ if (file_exists($headerPath)) {
         </section>
     </main>
 
+    <div class="modal fade" id="bookingSuccessModal" tabindex="-1" aria-labelledby="successLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content text-center">
+            <div class="modal-header bg-success text-white">
+                <h5 class="modal-title w-100" id="successLabel">Booking Confirmed</h5>
+            </div>
+            <div class="modal-body">
+                <i class="bi bi-check-circle-fill text-success fs-1"></i>
+                <p class="mt-3">Thank you for booking <strong><?php echo htmlspecialchars($_GET['service'] ?? '') ?></strong>!</p>
+                <p>Total: <?php echo htmlspecialchars($_GET['price'] ?? '') ?></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-success w-100" data-bs-dismiss="modal">OK</button>
+            </div>
+            </div>
+        </div>
+    </div>
+
     <?php include __DIR__ . '/assets/partials/footer.php'; ?>
+
+    <?php if (isset($_GET['status']) && $_GET['status'] === 'success'): ?>
+        <script>
+        window.addEventListener('load', function () {
+            var successModal = new bootstrap.Modal(document.getElementById('bookingSuccessModal'));
+            successModal.show();
+        });
+        </script>
+    <?php endif; ?>
+
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>

@@ -16,15 +16,17 @@
       </div>
 
       <!-- Quick Links -->
-      <div class="col-md-3 mb-4" data-aos="fade-up" data-aos-delay="200">
-        <h5><i class="fas fa-link text-warning me-2"></i>Quick Links</h5>
-        <ul class="list-unstyled">
-          <li><a href="index.php" class="text-light text-decoration-none"><i class="fas fa-home me-1"></i>Home</a></li>
-          <li><a href="about.php" class="text-light text-decoration-none"><i class="fas fa-user me-1"></i>About</a></li>
-          <li><a href="services.php" class="text-light text-decoration-none"><i class="fas fa-cut me-1"></i>Services</a></li>
-          <li><a href="contact.php" class="text-light text-decoration-none"><i class="fas fa-envelope me-1"></i>Contact</a></li>
-        </ul>
-      </div>
+     <div class="col-md-3 mb-4" data-aos="fade-up" data-aos-delay="200">
+      <h5><i class="fas fa-link text-warning me-2"></i>Quick Links</h5>
+      <ul class="list-unstyled">
+        <li><a href="index.php" class="text-light text-decoration-none"><i class="fas fa-home me-1"></i>Home</a></li>
+        <li><a href="about.php" class="text-light text-decoration-none"><i class="fas fa-user me-1"></i>About</a></li>
+        <li><a href="services.php" class="text-light text-decoration-none"><i class="fas fa-cut me-1"></i>Services</a></li>
+        <li><a href="contact.php" class="text-light text-decoration-none"><i class="fas fa-envelope me-1"></i>Contact</a></li>
+        <li><a href="login.php" class="text-light text-decoration-none"><i class="fas fa-user-shield me-1"></i>Admin Login</a></li>
+      </ul>
+    </div>
+
 
       <!-- Contact Info -->
       <div class="col-md-3 mb-4" data-aos="fade-up" data-aos-delay="300">
