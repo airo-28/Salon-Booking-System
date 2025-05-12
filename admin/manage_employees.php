@@ -101,7 +101,7 @@ $employees_result = $conn->query($employees_query);
     endif; 
     ?>
 
-<div class="main-wrapper">
+<div class="main-wrapper" style="margin-top: -650px;">
     <div class="main-content p-4">
         <div class="d-flex justify-content-between align-items-center mb-4">
             <h1><i class="fas fa-users me-2"></i>Employee Management</h1>

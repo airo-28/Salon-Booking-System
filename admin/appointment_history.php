@@ -76,7 +76,7 @@ $stats = $conn->query($stats_query)->fetch_assoc();
     </style>
 </head>
 <body>
-<div class="appointment-history-content">
+<div class="appointment-history-content" style="margin-top: -650px;">
     <div class="container py-4">
         <div class="d-flex justify-content-between align-items-center mb-4">
             <h1 class="mb-0"><i class="fas fa-history me-2"></i>Appointment History</h1>

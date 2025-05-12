@@ -14,7 +14,7 @@ $activeClass = function($target) use ($currentPage) {
     return strpos($currentPage, $target) !== false ? 'active' : '';
 };
 
-var_dump($_SESSION);
+
 ?>
 
 <div class="admin-wrapper">
