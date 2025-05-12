@@ -44,6 +44,15 @@ $monthlySales = $conn->query("
 ")->fetch_all(MYSQLI_ASSOC);
 ?>
 
+  <?php if (isset($_SESSION['alert_message'])): ?>
+    <script>
+    alert("<?= $_SESSION['alert_message'] ?>");
+    </script>
+    <?php 
+    unset($_SESSION['alert_message']); 
+    endif; 
+    ?>
+
 <div class="main-wrapper" style="margin-top: -650px;">
     <div class="main-content p-4">
         <h1 class="mb-4"><i class="fas fa-chart-line me-2"></i>Sales Overview</h1>

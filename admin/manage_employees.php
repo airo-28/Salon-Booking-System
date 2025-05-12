@@ -7,68 +7,15 @@ $pageTitle = "Manage Employees";
 include '../db_conn.php';
 
 // Redirect to login if not an admin
-if (!isset($_SESSION['user_id'])) {
+if (!isset($_SESSION['user_id']) || !isset($_SESSION['is_admin'])) {
     header("Location: ../login.php");
     exit();
-}
-
-$pageTitle = "Manage Employees";
-
-// Handle form submissions
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    if (isset($_POST['add_employee'])) {
-        // Add new employee
-        $full_name = $conn->real_escape_string($_POST['full_name']);
-        $role = $conn->real_escape_string($_POST['role']);
-        $contact = $conn->real_escape_string($_POST['contact']);
-        $username = $conn->real_escape_string($_POST['username']);
-        $password = password_hash($conn->real_escape_string($_POST['password']), PASSWORD_DEFAULT);
-        
-        $query = "INSERT INTO employees (full_name, role, contact, username, password) 
-                  VALUES ('$full_name', '$role', '$contact', '$username', '$password')";
-        
-        if ($conn->query($query)) {
-            $_SESSION['alert_message'] = "Employee '{$full_name}' added successfully!";
-        } else {
-            $_SESSION['alert_message'] = [
-                'type' => 'danger',
-                'message' => "Error adding employee: " . $conn->error
-            ];
-        }
-        header("Location: index.php?redirect_to=manage-employees");
-        exit();
-    } 
-    elseif (isset($_POST['update_employee'])) {
-        // Update employee
-        $id = intval($_POST['employee_id']);
-        $full_name = $conn->real_escape_string($_POST['full_name']);
-        $role = $conn->real_escape_string($_POST['role']);
-        $contact = $conn->real_escape_string($_POST['contact']);
-        $status = $conn->real_escape_string($_POST['status']);
-        
-        $query = "UPDATE employees SET 
-                  full_name = '$full_name', 
-                  role = '$role', 
-                  contact = '$contact', 
-                  status = '$status' 
-                  WHERE id = $id";
-        
-        if ($conn->query($query)) {
-            $_SESSION['alert_message'] = "Employee '{$full_name}' updated successfully!";
-        } else {
-            $_SESSION['alert_message'] = [
-                'type' => 'danger',
-                'message' => "Error updating employee: " . $conn->error
-            ];
-        }
-        header("Location: index.php?redirect_to=manage-employees");
-        exit();
-    }
 }
 
 // Get all employees
 $employees_query = "SELECT * FROM employees ORDER BY id";
 $employees_result = $conn->query($employees_query);
+$conn->close();
 ?>
 
 <!DOCTYPE html>
@@ -88,11 +35,18 @@ $employees_result = $conn->query($employees_query);
         .badge-inactive {
             background-color: #6c757d;
         }
+        .alert-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+            width: 350px;
+        }
     </style>
 </head>
 <body>
 
-    <?php if (isset($_SESSION['alert_message'])): ?>
+ <?php if (isset($_SESSION['alert_message'])): ?>
     <script>
     alert("<?= $_SESSION['alert_message'] ?>");
     </script>
@@ -174,7 +128,7 @@ $employees_result = $conn->query($employees_query);
 <div class="modal fade" id="addEmployeeModal" tabindex="-1" aria-labelledby="addEmployeeModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
-            <form method="POST">
+            <form method="POST" action="actions/add_employee.php">
                 <div class="modal-header">
                     <h5 class="modal-title" id="addEmployeeModalLabel">Add New Employee</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -218,7 +172,7 @@ $employees_result = $conn->query($employees_query);
 <div class="modal fade" id="editEmployeeModal" tabindex="-1" aria-labelledby="editEmployeeModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
-            <form method="POST">
+            <form method="POST" action="actions/edit_employee.php">
                 <input type="hidden" id="employee_id" name="employee_id">
                 <div class="modal-header">
                     <h5 class="modal-title" id="editEmployeeModalLabel">Edit Employee</h5>
@@ -262,7 +216,7 @@ $employees_result = $conn->query($employees_query);
 <div class="modal fade" id="manageScheduleModal" tabindex="-1" aria-labelledby="manageScheduleModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
-            <form method="POST">
+            <form method="POST" action="actions/update_schedule.php">
                 <input type="hidden" id="schedule_employee_id" name="employee_id">
                 <div class="modal-header">
                     <h5 class="modal-title" id="manageScheduleModalLabel">Manage Schedule for <span id="employeeName"></span></h5>
@@ -323,6 +277,11 @@ $employees_result = $conn->query($employees_query);
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script>
 $(document).ready(function() {
+    // Auto-dismiss alerts after 5 seconds
+    setTimeout(function() {
+        $('.alert').alert('close');
+    }, 5000);
+
     // Handle edit employee button click
     $('.edit-employee').click(function() {
         const id = $(this).data('id');

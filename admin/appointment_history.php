@@ -76,6 +76,16 @@ $stats = $conn->query($stats_query)->fetch_assoc();
     </style>
 </head>
 <body>
+
+  <?php if (isset($_SESSION['alert_message'])): ?>
+    <script>
+    alert("<?= $_SESSION['alert_message'] ?>");
+    </script>
+    <?php 
+    unset($_SESSION['alert_message']); 
+    endif; 
+    ?>
+
 <div class="appointment-history-content" style="margin-top: -650px;">
     <div class="container py-4">
         <div class="d-flex justify-content-between align-items-center mb-4">

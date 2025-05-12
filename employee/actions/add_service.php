@@ -58,7 +58,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Store alert-style message in session
     $_SESSION['alert_message'] = "Service '{$name}' added successfully!";
     } else {
-        $_SESSION['alert_message'] = "Error updating service!";
+        $_SESSION['alert_message'] = "Error adding service!";
     }
 
 header("Location: ../index.php?redirect_to=manage_services");

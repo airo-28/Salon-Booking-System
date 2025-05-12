@@ -22,7 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $stmt->bind_param("ssiisi", $name, $category, $stock, $reorder_level, $unit, $supplier_id);
     
     if ($stmt->execute()) {
-        $_SESSION['alert_message'] = "Service '{$name}' updated successfully!";
+        $_SESSION['alert_message'] = "Product '{$name}' added successfully!";
     } else {
         $_SESSION['error'] = "Error adding product: " . $conn->error;
     }
