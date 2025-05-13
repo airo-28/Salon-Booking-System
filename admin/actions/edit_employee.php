@@ -13,21 +13,30 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_employee'])) {
     $role = $conn->real_escape_string($_POST['role']);
     $contact = $conn->real_escape_string($_POST['contact']);
     $status = $conn->real_escape_string($_POST['status']);
-    
-    $query = "UPDATE employees SET 
-              full_name = '$full_name', 
-              role = '$role', 
-              contact = '$contact', 
-              status = '$status' 
-              WHERE id = $id";
-    
-    if ($conn->query($query)) {
+
+    $conn->begin_transaction(); 
+
+    try {
+        $query = "UPDATE employees SET 
+                  full_name = '$full_name', 
+                  role = '$role', 
+                  contact = '$contact', 
+                  status = '$status' 
+                  WHERE id = $id";
+
+        if (!$conn->query($query)) {
+            throw new Exception("Update failed: " . $conn->error);
+        }
+
+        $conn->commit();
         $_SESSION['alert_message'] = "Employee '{$full_name}' updated successfully!";
-    } else {
-        $_SESSION['service_message'] = "Failed to edit employee. Please try again.";
+    } catch (Exception $e) {
+        $conn->rollback(); 
+        $_SESSION['alert_message'] = "Failed to edit employee. Error: " . $e->getMessage();
     }
+
     $conn->close();
-    header("Location: ../admin.php");
+    header("Location: ../index.php");
     exit();
 }
 ?>

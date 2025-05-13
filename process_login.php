@@ -7,7 +7,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $password = trim($_POST['password']);
 
     try {
-        // Check admins table
         $stmt = $conn->prepare("SELECT id, username, password, full_name, role FROM admins WHERE username = ?");
         $stmt->bind_param("s", $username);
         $stmt->execute();
@@ -26,7 +25,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             }
         }
         
-        // Check employees table if admin login failed
         $stmt = $conn->prepare("SELECT id, username, password, full_name, role FROM employees WHERE username = ?");
         $stmt->bind_param("s", $username);
         $stmt->execute();
@@ -45,12 +43,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             }
         }
         
-        // If both checks fail
         header("Location: login.php?error=1");
         exit();
         
     } finally {
-        // Close statements but not the connection
         if (isset($stmt)) {
             $stmt->close();
         }

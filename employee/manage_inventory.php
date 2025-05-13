@@ -2,14 +2,12 @@
 $pageTitle = "Manage Inventory";
 include '../db_conn.php';
 
-// Fetch all products with supplier information
 $query = "SELECT p.*, s.name as supplier_name 
           FROM products p
           LEFT JOIN suppliers s ON p.supplier_id = s.id
           ORDER BY p.name ASC";
 $result = $conn->query($query);
 
-// Fetch suppliers for dropdown
 $suppliers = $conn->query("SELECT id, name FROM suppliers ORDER BY name ASC")->fetch_all(MYSQLI_ASSOC);
 ?>
 
@@ -89,7 +87,6 @@ $suppliers = $conn->query("SELECT id, name FROM suppliers ORDER BY name ASC")->f
     endif; 
 ?>
 
-<!-- Add Product Modal -->
 <div class="modal fade" id="addProductModal" tabindex="-1" aria-labelledby="addProductModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
@@ -148,7 +145,6 @@ $suppliers = $conn->query("SELECT id, name FROM suppliers ORDER BY name ASC")->f
     </div>
 </div>
 
-<!-- Restock Modal -->
 <div class="modal fade" id="restockModal" tabindex="-1" aria-labelledby="restockModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
@@ -190,7 +186,6 @@ $suppliers = $conn->query("SELECT id, name FROM suppliers ORDER BY name ASC")->f
     </div>
 </div>
 
-<!-- Delete Product Modal -->
 <div class="modal fade" id="deleteProductModal" tabindex="-1" aria-labelledby="deleteProductModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
@@ -216,7 +211,6 @@ $suppliers = $conn->query("SELECT id, name FROM suppliers ORDER BY name ASC")->f
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-    // Restock Modal Handler
     const restockModal = document.getElementById('restockModal');
     if (restockModal) {
         restockModal.addEventListener('show.bs.modal', function(event) {
@@ -226,8 +220,7 @@ document.addEventListener('DOMContentLoaded', function() {
             document.getElementById('restockCurrentStock').textContent = button.getAttribute('data-current');
         });
     }
-    
-    // Delete Product Modal Handler
+ 
     const deleteProductModal = document.getElementById('deleteProductModal');
     if (deleteProductModal) {
         deleteProductModal.addEventListener('show.bs.modal', function(event) {

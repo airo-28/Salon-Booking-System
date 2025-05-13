@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: May 12, 2025 at 07:40 PM
+-- Generation Time: May 13, 2025 at 09:41 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -99,10 +99,11 @@ INSERT INTO `bookings` (`id`, `service_name`, `service_price`, `customer_name`, 
 (28, 'Men&#039;s Grooming', '₱800', 'Jay', 'jdio@gmail.com', '09695162882', '2025-05-22', '11:30:00', 'Completed', '2025-05-11 18:39:22', '2025-05-11 18:29:28', 1),
 (29, 'Acne Solution', '₱1,800', 'Ldaryaj', 'jd@gmail.com', '09695162882', '2025-05-14', '13:00:00', 'Completed', '2025-05-11 18:46:19', '2025-05-11 18:46:02', 1),
 (30, 'Acne Solution', '₱1,800', 'Airo Parondo', 'a.parondo.549789@umindanao.edu.ph', '23543654645654', '2025-05-15', '16:00:00', 'Completed', '2025-05-11 18:51:40', '2025-05-11 18:51:21', 1),
-(31, 'Acne Solution', '₱1,800', 'Airo Parondo', 'a.parondo.549789@umindanao.edu.ph', '31265483', '2025-05-12', '14:30:00', 'Approved', NULL, '2025-05-12 01:22:35', 1),
-(32, 'Acne Solution', '₱1,800', 'Gwen', 'gq@gmail.com', '21312312', '2025-05-12', '11:30:00', 'Approved', NULL, '2025-05-12 01:22:50', 1),
-(33, 'Acne Solution', '₱1,800', 'Yosh', 'y.batula.111111@umindanao.edu.ph', '09695162881', '2025-05-12', '15:00:00', 'Approved', NULL, '2025-05-12 01:23:05', 1),
-(34, 'Acne Solution', '₱1,800', 'Annika', 'an@example.com', '09695162882', '2025-05-12', '14:00:00', 'Approved', NULL, '2025-05-12 01:23:20', 1);
+(31, 'Acne Solution', '₱1,800', 'Airo Parondo', 'a.parondo.549789@umindanao.edu.ph', '31265483', '2025-05-12', '14:30:00', 'Cancelled', NULL, '2025-05-12 01:22:35', 1),
+(32, 'Acne Solution', '₱1,800', 'Gwen', 'gq@gmail.com', '21312312', '2025-05-12', '11:30:00', 'Cancelled', NULL, '2025-05-12 01:22:50', 1),
+(33, 'Acne Solution', '₱1,800', 'Yosh', 'y.batula.111111@umindanao.edu.ph', '09695162881', '2025-05-12', '15:00:00', 'Cancelled', NULL, '2025-05-12 01:23:05', 1),
+(34, 'Acne Solution', '₱1,800', 'Annika', 'an@example.com', '09695162882', '2025-05-12', '14:00:00', 'Cancelled', NULL, '2025-05-12 01:23:20', 1),
+(35, 'Hair Coloring', '2250.00', 'Airo Parondo', 'airo@gmail.com', '09695162882', '2025-05-26', '17:00:00', 'Completed', '2025-05-13 18:53:27', '2025-05-13 17:53:41', 1);
 
 -- --------------------------------------------------------
 
@@ -130,7 +131,10 @@ INSERT INTO `employees` (`id`, `full_name`, `role`, `contact`, `status`, `create
 (2, 'Airo Parondo', 'Massage Therapist', '09171234567', 'Active', '2025-05-10 19:46:27', 'airo', 'admin123'),
 (3, 'Gwen Peralta', 'Esthetician', '09182345678', 'Active', '2025-05-10 19:46:27', 'gwen', 'admin123'),
 (4, 'Annika Lois', 'Hair Stylist', '09171234534', 'Active', '2025-05-12 07:45:05', 'annika', '$2y$10$HgdVw9P0BWip0OJWziBlP.nndoBf6JDtVuezAX1Txjvby2vKai70G'),
-(5, 'Julie Anne', 'Massage Therapist', '09123456789', 'Active', '2025-05-12 08:02:19', 'juls', '$2y$10$4pZSFLJhCqstYnqPOzTUy.E6495A/GMdoEZ14sYNWOWLKaadIEfBy');
+(5, 'Julie Anne', 'Massage Therapist', '09123456789', 'Active', '2025-05-12 08:02:19', 'juls', '$2y$10$4pZSFLJhCqstYnqPOzTUy.E6495A/GMdoEZ14sYNWOWLKaadIEfBy'),
+(7, 'Yosh Batula', 'Esthetician', '09171234534', 'Active', '2025-05-12 18:14:56', 'yosh', '$2y$10$2cWAUmCI2AebRG/OZhCoJOYWVp58pRbxn0/fkJkC8GGAhqJzSTi42'),
+(9, 'Ryan Jay', 'Hair Stylist', '09171234567', 'Active', '2025-05-12 18:16:46', 'ryan', '$2y$10$dN6b0SoRVb7qQ7QPG1ItyObPorRhKq6hlheaUJya0XQg0OdRH7VgC'),
+(11, 'Fletcher Malazartes', 'Esthetician', '09123456783', 'Inactive', '2025-05-12 18:19:15', 'fletcher', '$2y$10$fph67SvpGd2isi9YNlvheeTzQ/O6VN2HF8Lyee5QOwQE2/0AfIXi.');
 
 -- --------------------------------------------------------
 
@@ -182,7 +186,8 @@ INSERT INTO `employee_schedules` (`id`, `employee_id`, `work_date`, `start_time`
 (27, 3, '2025-05-20', '08:00:00', '16:00:00', 'Available', '2025-05-12 01:27:11'),
 (28, 3, '2025-05-21', '12:00:00', '20:00:00', 'Available', '2025-05-12 01:27:11'),
 (29, 3, '2025-05-22', '08:00:00', '16:00:00', 'Available', '2025-05-12 01:27:11'),
-(30, 3, '2025-05-23', '08:00:00', '16:00:00', 'Available', '2025-05-12 01:27:11');
+(30, 3, '2025-05-23', '08:00:00', '16:00:00', 'Available', '2025-05-12 01:27:11'),
+(31, 4, '2025-05-14', '06:51:00', '18:05:00', 'Available', '2025-05-13 18:05:49');
 
 -- --------------------------------------------------------
 
@@ -207,77 +212,39 @@ CREATE TABLE `products` (
 --
 
 INSERT INTO `products` (`id`, `name`, `category`, `stock`, `reorder_level`, `unit`, `created_at`, `supplier_id`, `last_restocked_at`) VALUES
-(1, 'Silkskin Hard Wax', 'Waxing', 100, 10, 'g', '2025-05-11 17:12:26', 1, NULL),
-(2, 'Pre-wax Cleanser', 'Waxing', 50, 5, 'ml', '2025-05-11 17:12:26', 1, NULL),
-(3, 'Post-wax Soothing Oil', 'Waxing', 50, 5, 'ml', '2025-05-11 17:12:26', 1, NULL),
-(4, 'Disposable Gloves', 'Consumables', 200, 20, 'pairs', '2025-05-11 17:12:26', 2, NULL),
-(5, 'Waxing Strips', 'Waxing', 300, 30, 'pieces', '2025-05-11 17:12:26', 1, NULL),
-(6, 'Facial Wax (Sensitive Skin)', 'Waxing', 50, 5, 'g', '2025-05-11 17:12:26', 1, NULL),
-(7, 'Wooden Applicator Sticks', 'Tools', 200, 20, 'pieces', '2025-05-11 17:12:26', 2, NULL),
-(8, 'Soothing Gel', 'Skincare', 60, 10, 'ml', '2025-05-11 17:12:26', 1, NULL),
-(9, 'Alcohol Wipes', 'Sanitizer', 100, 10, 'pieces', '2025-05-11 17:12:26', 2, NULL),
-(10, 'Cotton Pads', 'Consumables', 300, 30, 'pieces', '2025-05-11 17:12:26', 2, NULL),
-(11, 'Full Body Wax', 'Waxing', 50, 5, 'g', '2025-05-11 17:12:26', 1, NULL),
-(12, 'Wax Heater Cartridges', 'Equipment', 20, 5, 'units', '2025-05-11 17:12:26', 3, NULL),
-(13, 'Pre-wax Oil', 'Waxing', 40, 5, 'ml', '2025-05-11 17:12:26', 1, NULL),
-(14, 'After-wax Lotion', 'Skincare', 50, 5, 'ml', '2025-05-11 17:12:26', 1, NULL),
-(15, 'Chemical Peel Solution', 'Facial', 30, 5, 'ml', '2025-05-11 17:12:26', 3, NULL),
-(16, 'Neutralizer Solution', 'Facial', 30, 5, 'ml', '2025-05-11 17:12:26', 4, NULL),
-(17, 'Post-peel Moisturizer', 'Facial', 30, 5, 'ml', '2025-05-11 17:12:26', 1, NULL),
-(18, 'Face Towels', 'Consumables', 100, 10, 'pieces', '2025-05-11 17:12:26', 2, NULL),
-(19, 'Facial Cleanser', 'Facial', 50, 5, 'ml', '2025-05-11 17:12:26', 1, NULL),
-(20, 'Exfoliating Scrub', 'Facial', 40, 5, 'ml', '2025-05-11 17:12:26', 1, NULL),
-(21, 'Facial Mask (Luxury Line)', 'Facial', 30, 5, 'pieces', '2025-05-11 17:12:26', 1, NULL),
-(22, 'Serum (Anti-aging)', 'Facial', 20, 5, 'ml', '2025-05-11 17:12:26', 1, NULL),
-(23, 'Facial Massage Cream', 'Facial', 20, 5, 'ml', '2025-05-11 17:12:26', 1, NULL),
-(24, 'Moisturizer', 'Facial', 30, 5, 'ml', '2025-05-11 17:12:26', 1, NULL),
-(25, 'Acne Cleanser', 'Acne Treatment', 62, 5, 'ml', '2025-05-11 17:12:26', 4, '2025-05-11 18:48:11'),
-(26, 'Salicylic Acid Toner', 'Acne Treatment', 26, 5, 'ml', '2025-05-11 17:12:26', 4, NULL),
-(27, 'Clay Mask', 'Acne Treatment', 23, 5, 'ml', '2025-05-11 17:12:26', 1, NULL),
-(28, 'Extraction Tools', 'Tools', 6, 2, 'sets', '2025-05-11 17:12:26', 2, NULL),
-(29, 'Hair Mousse / Texturizer', 'Hair Styling', 26, 5, 'ml', '2025-05-11 17:12:26', 1, NULL),
-(30, 'Hair Spray (Extra Hold)', 'Hair Styling', 26, 5, 'ml', '2025-05-11 17:12:26', 1, NULL),
-(31, 'Hair Pins / Clamps', 'Hair Styling', 200, 20, 'pieces', '2025-05-11 17:12:26', 2, NULL),
-(32, 'Shine Serum', 'Hair Styling', 25, 5, 'ml', '2025-05-11 17:12:26', 1, NULL),
-(33, 'Shampoo', 'Hair Care', 60, 10, 'ml', '2025-05-11 17:12:26', 1, NULL),
-(34, 'Hair Clipper Oil', 'Tools', 10, 2, 'ml', '2025-05-11 17:12:26', 2, NULL),
-(35, 'Hair Styling Gel or Wax', 'Hair Styling', 40, 5, 'ml', '2025-05-11 17:12:26', 1, NULL),
-(36, 'Aftershave Balm', 'Skin Care', 20, 5, 'ml', '2025-05-11 17:12:26', 1, NULL),
-(37, 'Sanitizing Spray', 'Sanitizer', 20, 5, 'ml', '2025-05-11 17:12:26', 1, NULL),
-(38, 'Hair Color Cream', 'Hair Coloring', 30, 5, 'ml', '2025-05-11 17:12:26', 1, NULL),
-(39, 'Developer (6% or 9%)', 'Hair Coloring', 30, 5, 'ml', '2025-05-11 17:12:26', 1, NULL),
-(40, 'Mixing Bowl and Brush', 'Tools', 10, 2, 'sets', '2025-05-11 17:12:26', 2, NULL),
-(41, 'Color-Safe Shampoo', 'Hair Care', 30, 5, 'ml', '2025-05-11 17:12:26', 1, NULL),
-(42, 'Color-Safe Conditioner', 'Hair Care', 30, 5, 'ml', '2025-05-11 17:12:26', 1, NULL),
-(43, 'Microdermabrasion Crystals / Tips', 'Facial', 10, 2, 'sets', '2025-05-11 17:12:26', 3, NULL),
-(44, 'Cleanser', 'Facial', 30, 5, 'ml', '2025-05-11 17:12:26', 1, NULL),
-(45, 'Toner', 'Facial', 30, 5, 'ml', '2025-05-11 17:12:26', 1, NULL),
-(46, 'Soothing Cream', 'Facial', 20, 5, 'ml', '2025-05-11 17:12:26', 1, NULL),
-(47, 'Gauze Pads', 'Consumables', 100, 10, 'pieces', '2025-05-11 17:12:26', 2, NULL),
-(48, 'Hydrating Serum', 'Facial', 20, 5, 'ml', '2025-05-11 17:12:26', 1, NULL),
-(49, 'Eye Shield Pads', 'Consumables', 50, 5, 'pairs', '2025-05-11 17:12:26', 2, NULL),
-(50, 'LED Machine Gel', 'Facial', 20, 5, 'ml', '2025-05-11 17:12:26', 1, NULL),
-(51, 'Brightening Serum', 'Facial', 20, 5, 'ml', '2025-05-11 17:12:26', 1, NULL),
-(52, 'Face Mask (Glow Boost)', 'Facial', 20, 5, 'pieces', '2025-05-11 17:12:26', 1, NULL),
-(53, 'Clarifying Shampoo', 'Hair Treatment', 20, 5, 'ml', '2025-05-11 17:12:26', 1, NULL),
-(54, 'Keratin Treatment Cream', 'Hair Treatment', 20, 5, 'ml', '2025-05-11 17:12:26', 4, NULL),
-(55, 'Heat Protectant Spray', 'Hair Treatment', 20, 5, 'ml', '2025-05-11 17:12:26', 1, NULL),
-(56, 'Comb and Brushes', 'Tools', 10, 2, 'sets', '2025-05-11 17:12:26', 2, NULL),
-(57, 'Hair Bonding Glue or Tape', 'Hair Extensions', 15, 5, 'ml', '2025-05-11 17:12:26', 1, NULL),
-(58, 'Scalp Cleanser', 'Hair Extensions', 10, 5, 'ml', '2025-05-11 17:12:26', 1, NULL),
-(59, 'Hair Serum', 'Hair Extensions', 20, 5, 'ml', '2025-05-11 17:12:26', 1, NULL),
-(60, 'Heat Protector', 'Hair Extensions', 20, 5, 'ml', '2025-05-11 17:12:26', 1, NULL),
-(61, 'Root Touch-up Hair Dye', 'Hair Coloring', 30, 5, 'ml', '2025-05-11 17:12:26', 1, NULL),
-(62, 'Hair Sectioning Clips', 'Tools', 20, 5, 'pieces', '2025-05-11 17:12:26', 2, NULL),
-(63, 'Underarm Wax (Sensitive Type)', 'Waxing', 30, 5, 'g', '2025-05-11 17:12:26', 1, NULL),
-(64, 'Cleansing Wipes', 'Waxing', 50, 5, 'pieces', '2025-05-11 17:12:26', 2, NULL),
-(65, 'Back Wax (Hard or Strip Wax)', 'Waxing', 30, 5, 'g', '2025-05-11 17:12:26', 4, NULL),
-(66, 'Large Wax Strips', 'Waxing', 100, 10, 'pieces', '2025-05-11 17:12:26', 2, NULL),
-(67, 'Leg Wax (Strip Wax)', 'Waxing', 30, 5, 'g', '2025-05-11 17:12:26', 1, NULL),
-(68, 'Wax Heater Roll-on', 'Tools', 10, 2, 'units', '2025-05-11 17:12:26', 3, NULL),
-(69, 'Cleansing Lotion', 'Skincare', 20, 5, 'ml', '2025-05-11 17:12:26', 1, NULL),
-(70, 'Post-wax Cream', 'Skincare', 20, 5, 'ml', '2025-05-11 17:12:26', 1, NULL),
-(71, 'Waxing Strips (large)', 'Waxing', 100, 10, 'pieces', '2025-05-11 17:12:26', 1, NULL);
+(1, 'Hair Mousse', 'Hair', 20, 5, 'bottle', '2025-05-13 15:37:30', NULL, NULL),
+(2, 'Heat Protectant Spray', 'Hair', 25, 5, 'bottle', '2025-05-13 15:37:30', NULL, NULL),
+(3, 'Hair Gel', 'Hair', 15, 5, 'jar', '2025-05-13 15:37:30', NULL, NULL),
+(4, 'Disinfectant Spray', 'Hair', 30, 5, 'bottle', '2025-05-13 15:37:30', NULL, NULL),
+(5, 'Hair Color Cream', 'Hair', 39, 10, 'tube', '2025-05-13 15:37:30', NULL, NULL),
+(6, 'Oxidizing Lotion', 'Hair', 39, 10, 'bottle', '2025-05-13 15:37:30', NULL, NULL),
+(7, 'Keratin Treatment Cream', 'Hair', 20, 5, 'sachet', '2025-05-13 15:37:30', NULL, NULL),
+(8, 'Clarifying Shampoo', 'Hair', 25, 5, 'bottle', '2025-05-13 15:37:30', NULL, NULL),
+(9, 'Scalp Treatment Serum', 'Hair', 20, 5, 'bottle', '2025-05-13 15:37:30', NULL, NULL),
+(10, 'Hair Massage Oil', 'Hair', 15, 5, 'bottle', '2025-05-13 15:37:30', NULL, NULL),
+(11, 'Rebonding Cream', 'Hair', 15, 5, 'sachet', '2025-05-13 15:37:30', NULL, NULL),
+(12, 'Neutralizer Cream', 'Hair', 15, 5, 'sachet', '2025-05-13 15:37:30', NULL, NULL),
+(13, 'Cuticle Softener', 'Nails', 20, 5, 'bottle', '2025-05-13 15:37:52', NULL, NULL),
+(14, 'Nail Polish', 'Nails', 50, 10, 'bottle', '2025-05-13 15:37:52', NULL, NULL),
+(15, 'Foot Soak Salt', 'Nails', 20, 5, 'pack', '2025-05-13 15:37:52', NULL, NULL),
+(16, 'Nail Polish Remover', 'Nails', 25, 5, 'bottle', '2025-05-13 15:37:52', NULL, NULL),
+(17, 'Base Coat Gel', 'Nails', 15, 5, 'bottle', '2025-05-13 15:37:52', NULL, NULL),
+(18, 'Top Coat Gel', 'Nails', 15, 5, 'bottle', '2025-05-13 15:37:52', NULL, NULL),
+(19, 'Acrylic Powder', 'Nails', 10, 3, 'jar', '2025-05-13 15:37:52', NULL, NULL),
+(20, 'Liquid Monomer', 'Nails', 10, 3, 'bottle', '2025-05-13 15:37:52', NULL, NULL),
+(21, 'Nail Art Stickers', 'Nails', 30, 10, 'sheet', '2025-05-13 15:37:52', NULL, NULL),
+(22, 'Nail Paint Gel', 'Nails', 20, 5, 'jar', '2025-05-13 15:37:52', NULL, NULL),
+(23, 'Acetone', 'Nails', 25, 5, 'bottle', '2025-05-13 15:37:52', NULL, NULL),
+(24, 'Nail Glue', 'Nails', 20, 5, 'tube', '2025-05-13 15:37:52', NULL, NULL),
+(25, 'Massage Oil', 'Massage', 30, 10, 'bottle', '2025-05-13 15:38:21', NULL, NULL),
+(26, 'Disposable Sheet', 'Massage', 50, 10, 'piece', '2025-05-13 15:38:21', NULL, NULL),
+(27, 'Therapeutic Balm', 'Massage', 20, 5, 'jar', '2025-05-13 15:38:21', NULL, NULL),
+(28, 'Essential Oils', 'Massage', 25, 5, 'bottle', '2025-05-13 15:38:21', NULL, NULL),
+(29, 'Carrier Oil', 'Massage', 20, 5, 'bottle', '2025-05-13 15:38:21', NULL, NULL),
+(30, 'Menthol Cream', 'Massage', 15, 5, 'tube', '2025-05-13 15:38:21', NULL, NULL),
+(31, 'Exfoliating Scrub', 'Massage', 15, 5, 'jar', '2025-05-13 15:38:21', NULL, NULL),
+(32, 'Body Polish Cream', 'Massage', 15, 5, 'jar', '2025-05-13 15:38:21', NULL, NULL),
+(33, 'Sanitizing Spray', 'Massage', 20, 5, 'bottle', '2025-05-13 15:38:21', NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -299,58 +266,18 @@ CREATE TABLE `restocks` (
 --
 
 INSERT INTO `restocks` (`id`, `product_id`, `quantity`, `restocked_at`, `restocked_by`, `supplier_id`) VALUES
-(1, 1, 50, '2025-05-11 17:17:29', 1, 1),
-(2, 2, 50, '2025-05-11 17:17:29', 2, 2),
-(3, 3, 50, '2025-05-11 17:17:29', 3, 3),
-(4, 4, 50, '2025-05-11 17:17:29', 1, 4),
-(5, 5, 50, '2025-05-11 17:17:29', 2, 1),
-(6, 6, 50, '2025-05-11 17:17:29', 3, 2),
-(7, 7, 50, '2025-05-11 17:17:29', 1, 3),
-(8, 8, 50, '2025-05-11 17:17:29', 2, 4),
-(9, 9, 50, '2025-05-11 17:17:29', 3, 1),
-(10, 10, 50, '2025-05-11 17:17:29', 1, 1),
-(11, 11, 50, '2025-05-11 17:17:29', 2, 2),
-(12, 12, 50, '2025-05-11 17:17:29', 3, 2),
-(13, 13, 50, '2025-05-11 17:17:29', 1, 2),
-(14, 14, 50, '2025-05-11 17:17:29', 2, 1),
-(15, 15, 50, '2025-05-11 17:17:29', 3, 3),
-(16, 16, 50, '2025-05-11 17:17:29', 1, 3),
-(17, 17, 50, '2025-05-11 17:17:29', 2, 3),
-(18, 18, 50, '2025-05-11 17:17:29', 1, 1),
-(19, 19, 50, '2025-05-11 17:17:29', 3, 1),
-(20, 20, 50, '2025-05-11 17:17:29', 1, 4),
-(21, 21, 50, '2025-05-11 17:17:29', 2, 4),
-(22, 22, 50, '2025-05-11 17:17:29', 1, 2),
-(23, 23, 50, '2025-05-11 17:17:29', 3, 2),
-(24, 24, 50, '2025-05-11 17:17:29', 1, 1),
-(25, 25, 50, '2025-05-11 17:17:29', 3, 1),
-(26, 26, 50, '2025-05-11 17:17:29', 3, 2),
-(27, 27, 50, '2025-05-11 17:17:29', 2, 2),
-(28, 28, 50, '2025-05-11 17:17:29', 1, 2),
-(29, 29, 50, '2025-05-11 17:17:29', 1, 3),
-(30, 30, 50, '2025-05-11 17:17:29', 1, 3),
-(31, 31, 50, '2025-05-11 17:17:29', 2, 3),
-(32, 32, 50, '2025-05-11 17:17:29', 2, 3),
-(33, 33, 50, '2025-05-11 17:17:29', 2, 4),
-(34, 34, 50, '2025-05-11 17:17:29', 1, 4),
-(35, 35, 50, '2025-05-11 17:17:29', 1, 4),
-(36, 36, 50, '2025-05-11 17:17:29', 1, 1),
-(37, 37, 50, '2025-05-11 17:17:29', 3, 2),
-(38, 38, 50, '2025-05-11 17:17:29', 3, 2),
-(39, 39, 50, '2025-05-11 17:17:29', 2, 1),
-(40, 40, 50, '2025-05-11 17:17:29', 2, 2),
-(41, 41, 50, '2025-05-11 17:17:29', 3, 3),
-(42, 42, 50, '2025-05-11 17:17:29', 1, 3),
-(43, 43, 50, '2025-05-11 17:17:29', 2, 3),
-(44, 44, 50, '2025-05-11 17:17:29', 2, 3),
-(45, 45, 50, '2025-05-11 17:17:29', 1, 4),
-(46, 46, 50, '2025-05-11 17:17:29', 2, 4),
-(47, 47, 50, '2025-05-11 17:17:29', 2, 4),
-(48, 48, 50, '2025-05-11 17:17:29', 2, 1),
-(49, 49, 50, '2025-05-11 17:17:29', 2, 4),
-(50, 50, 50, '2025-05-11 17:17:29', 3, 4),
-(53, 25, 10, '2025-05-11 17:44:12', 1, 1),
-(55, 25, 2, '2025-05-11 18:48:11', 1, 1);
+(1, 13, 10, '2025-05-13 15:52:24', 1, 2),
+(2, 14, 20, '2025-05-13 15:52:24', 2, 1),
+(3, 15, 10, '2025-05-13 15:52:24', 3, 3),
+(4, 16, 15, '2025-05-13 15:52:24', 1, 2),
+(5, 17, 10, '2025-05-13 15:52:24', 2, 3),
+(6, 18, 15, '2025-05-13 15:52:24', 3, 1),
+(7, 19, 5, '2025-05-13 15:52:24', 1, 2),
+(8, 20, 5, '2025-05-13 15:52:24', 2, 3),
+(9, 21, 15, '2025-05-13 15:52:24', 3, 1),
+(10, 22, 10, '2025-05-13 15:52:24', 1, 2),
+(11, 23, 10, '2025-05-13 15:52:24', 2, 3),
+(12, 24, 10, '2025-05-13 15:52:24', 3, 1);
 
 -- --------------------------------------------------------
 
@@ -374,24 +301,24 @@ CREATE TABLE `services` (
 --
 
 INSERT INTO `services` (`id`, `name`, `category`, `description`, `price`, `duration`, `image`, `created_at`) VALUES
-(4, 'Brazilian Wax', 'Silkskin Waxing', 'Expert bikini waxing with attention to hygiene, comfort, and smooth results.', 1500.00, '45 mins', 'legwax.jpg', '2025-05-10 19:34:34'),
-(5, 'Facial Waxing', 'Silkskin Waxing', 'Gentle, precise waxing for eyebrows, upper lip, chin, and jawline.', 2800.00, '30 mins', 'underarm.jpg', '2025-05-10 19:34:34'),
-(6, 'Full Body Wax', 'Silkskin Waxing', 'Complete hair removal from head to toe for smooth, flawless skin.', 2800.00, '1.5 hours', 'bikini.jpg', '2025-05-10 19:34:34'),
-(7, 'Chemical Peel', 'Dermaglow Therapy', 'Renews skin for a smoother, brighter glow.', 3000.00, '45 mins', 'facial.jpg', '2025-05-10 19:34:34'),
-(8, 'Luxury Facial', 'Dermaglow Therapy', 'Firms skin and reduces fine lines.', 2500.00, '75 mins', 'acne.jpg', '2025-05-10 19:34:34'),
-(9, 'Acne Solution', 'Dermaglow Therapy', 'Deep cleansing and acne-targeting formula.', 1800.00, '60 mins', 'peel.jpg', '2025-05-10 19:34:34'),
-(10, 'Bridal Styling', 'Hairstyling Excellence', 'Full bridal hair prep, including trial, styling, and on-the-day touch-ups for your big moment.', 5000.00, '3 hours', 'haircut.jpg', '2025-05-10 19:42:09'),
-(11, 'Mens Grooming', 'Hairstyling Excellence', 'Precision cuts and styling tailored for the modern gentleman.', 800.00, '45 mins', 'haircolor.jpg', '2025-05-10 19:42:09'),
-(12, 'Premium Coloring', 'Hairstyling Excellence', 'Expert color transformation using top-tier dyes for vibrant, long-lasting results.', 2500.00, '2.5 hours', 'blowout.jpg', '2025-05-10 19:42:09'),
-(18, 'Microdermabrasion', 'Dermaglow Therapy', 'Gently exfoliates to reveal fresh skin.', 2200.00, '45 mins', NULL, '2025-05-11 15:50:41'),
-(19, 'LED Therapy', 'Dermaglow Therapy', 'Boosts collagen and calms inflammation.', 1500.00, '30 mins', NULL, '2025-05-11 15:53:44'),
-(20, 'Bridal Glow', 'Dermaglow Therapy', ' Radiant skin prep for your big day.', 5000.00, '90 mins', NULL, '2025-05-11 15:54:23'),
-(21, 'Keratin Treatment', 'Hairstyling Excellence', 'Intense smoothing therapy that eliminates frizz and restores shine and manageability.', 4500.00, '2.5 hours', NULL, '2025-05-11 16:00:36'),
-(22, 'Hair Extensions', 'Hairstyling Excellence', 'Professional-grade hair extension installation for added volume and length.', 7000.00, '2 hours', NULL, '2025-05-11 16:01:20'),
-(23, 'Root Touch-Up', 'Hairstyling Excellence', 'Quick and precise color retouch to maintain seamless hair color from root to tip.', 1200.00, '1 hour', NULL, '2025-05-11 16:01:48'),
-(24, 'Underarm Wax', 'Silkskin Waxing', 'Quick and effective underarm hair removal with long-lasting smoothness.', 600.00, '15 mins', NULL, '2025-05-11 16:09:13'),
-(25, 'Mens Back Wax', 'Silkskin Waxing', 'Targeted grooming service to remove unwanted back hair with minimal discomfort.', 1200.00, '45 mins', NULL, '2025-05-11 16:09:44'),
-(26, 'Leg Wax Package', 'Silkskin Waxing', 'Full leg waxing for soft, smooth skin from thigh to ankle.', 1800.00, '45 mins', NULL, '2025-05-11 16:10:12');
+(1, 'Womens Haircut & Blow-Dry', 'Hair Services', 'Precision haircut with professional blow-dry styling.', 550.00, '45 mins - 1 hr', '68237ccfe8764.jpg', '2025-05-13 15:30:56'),
+(2, 'Mens Haircut', 'Hair Services', 'Clean, stylish cut tailored to your preference.', 275.00, '30 - 45 mins', '68237f88cd3c9.jpg', '2025-05-13 15:30:56'),
+(3, 'Hair Coloring', 'Hair Services', 'Full hair color or highlights for a vibrant new look.', 2250.00, '2 - 3 hrs', '682380450438f.jpg', '2025-05-13 15:30:56'),
+(4, 'Keratin Smoothing Treatment', 'Hair Services', 'Smooths and reduces frizz for silkier, healthier hair.', 3500.00, '2 - 3 hrs', '68237fec93c85.jpg', '2025-05-13 15:30:56'),
+(5, 'Scalp Treatment & Massage', 'Hair Services', 'Nourishing treatment and relaxing scalp massage.', 750.00, '30 - 45 mins', '68237fc459e0f.jpg', '2025-05-13 15:30:56'),
+(6, 'Hair Rebonding/Straightening', 'Hair Services', 'Long-lasting hair straightening for a sleek finish.', 4000.00, '3 - 4 hrs', '682380279e3b0.jpg', '2025-05-13 15:30:56'),
+(7, 'Classic Manicure', 'Nail Services', 'Nail trimming, shaping, cuticle care, and polish.', 200.00, '30 - 40 mins', '682382247a0da.jpg', '2025-05-13 15:30:56'),
+(8, 'Classic Pedicure', 'Nail Services', 'Foot soak, nail grooming, exfoliation, and polish.', 250.00, '40 - 50 mins', '6823823ecf0dd.jpg', '2025-05-13 15:30:56'),
+(9, 'Gel Polish Application', 'Nail Services', 'Long-lasting gel polish for a glossy, chip-free finish.', 550.00, '45 mins - 1 hr', '68238255788bc.jpg', '2025-05-13 15:30:56'),
+(10, 'Acrylic Nail Extensions', 'Nail Services', 'Durable and stylish nail length and shape enhancements.', 1000.00, '1.5 - 2 hrs', '682381dd21d20.jpg', '2025-05-13 15:30:56'),
+(11, 'Nail Art & Design', 'Nail Services', 'Custom decorative designs to elevate your nails.', 150.00, '+15 - 30 mins', '68238305e09a6.jpg', '2025-05-13 15:30:56'),
+(12, 'Nail Repair or Removal', 'Nail Services', 'Safe removal or minor fixes for damaged nails.', 200.00, '15 - 30 mins', '6823832c29302.jpg', '2025-05-13 15:30:56'),
+(13, 'Swedish Full Body Massage', 'Massage & Body Care', 'Gentle massage that improves circulation and relaxation.', 750.00, '1 - 1.5 hrs', '682381c01c828.jpg', '2025-05-13 15:30:56'),
+(14, 'Deep Tissue Massage', 'Massage & Body Care', 'Intense pressure to relieve muscle tension and knots.', 850.00, '1 - 1.5 hrs', '6823815daf7ae.jpg', '2025-05-13 15:30:56'),
+(15, 'Aromatherapy Massage', 'Massage & Body Care', 'Essential oils combined with massage for total relaxation.', 950.00, '1 - 1.5 hrs', '682380cf09c34.jpg', '2025-05-13 15:30:56'),
+(16, 'Back, Neck, and Shoulder Massage', 'Massage & Body Care', 'Targets tension-prone areas for quick relief.', 500.00, '30 - 45 mins', '682380ffb942d.jpg', '2025-05-13 15:30:56'),
+(17, 'Body Scrub & Polish', 'Massage & Body Care', 'Exfoliates dead skin for smoother, glowing skin.', 1000.00, '1 - 1.5 hrs', '68238120897f4.jpg', '2025-05-13 15:30:56'),
+(18, 'Hot Stone Massage', 'Massage & Body Care', 'Heated stones melt away stress and muscle tightness.', 1250.00, '1.5 hrs', '68238190de146.jpg', '2025-05-13 15:30:56');
 
 -- --------------------------------------------------------
 
@@ -411,56 +338,42 @@ CREATE TABLE `service_products` (
 --
 
 INSERT INTO `service_products` (`id`, `service_id`, `product_id`, `quantity_used`) VALUES
-(54, 4, 1, 10.00),
-(55, 4, 2, 5.00),
-(56, 4, 3, 5.00),
-(57, 4, 4, 2.00),
-(58, 4, 5, 10.00),
-(59, 5, 6, 5.00),
-(60, 5, 7, 5.00),
-(61, 5, 8, 3.00),
-(62, 5, 9, 3.00),
-(63, 5, 10, 5.00),
-(64, 6, 11, 20.00),
-(65, 6, 12, 3.00),
-(66, 6, 13, 3.00),
-(67, 6, 14, 3.00),
-(68, 6, 15, 10.00),
-(69, 7, 16, 2.00),
-(70, 7, 17, 1.00),
-(71, 7, 18, 1.00),
-(72, 7, 19, 1.00),
-(73, 7, 20, 2.00),
-(74, 8, 21, 1.00),
-(75, 8, 22, 1.00),
-(76, 8, 23, 1.00),
-(77, 8, 24, 2.00),
-(78, 8, 25, 1.00),
-(79, 9, 26, 2.00),
-(80, 9, 27, 1.00),
-(81, 9, 28, 2.00),
-(82, 9, 29, 2.00),
-(83, 9, 30, 2.00),
-(84, 10, 31, 2.00),
-(85, 10, 32, 1.00),
-(86, 10, 33, 1.00),
-(87, 10, 34, 1.00),
-(88, 10, 35, 1.00),
-(89, 11, 36, 1.00),
-(90, 11, 37, 1.00),
-(91, 11, 38, 1.00),
-(92, 11, 39, 1.00),
-(93, 11, 40, 1.00),
-(94, 12, 41, 2.00),
-(95, 12, 42, 1.00),
-(96, 12, 43, 1.00),
-(97, 12, 44, 1.00),
-(98, 12, 45, 1.00),
-(99, 18, 46, 1.00),
-(100, 18, 47, 1.00),
-(101, 18, 48, 1.00),
-(102, 18, 49, 1.00),
-(103, 18, 50, 1.00);
+(1, 1, 1, 0.10),
+(2, 1, 2, 0.10),
+(3, 2, 3, 0.05),
+(4, 2, 4, 0.05),
+(5, 3, 5, 1.00),
+(6, 3, 6, 1.00),
+(7, 4, 7, 2.00),
+(8, 4, 8, 0.25),
+(9, 5, 9, 0.15),
+(10, 5, 10, 0.10),
+(11, 6, 11, 2.00),
+(12, 6, 12, 2.00),
+(13, 7, 13, 0.10),
+(14, 7, 14, 0.05),
+(15, 8, 15, 0.20),
+(16, 8, 16, 0.10),
+(17, 9, 17, 0.05),
+(18, 9, 18, 0.05),
+(19, 10, 19, 0.10),
+(20, 10, 20, 0.05),
+(21, 11, 21, 0.10),
+(22, 11, 22, 0.05),
+(23, 12, 23, 0.05),
+(24, 12, 24, 0.10),
+(25, 13, 25, 0.20),
+(26, 13, 26, 1.00),
+(27, 14, 27, 0.10),
+(28, 14, 25, 0.20),
+(29, 15, 28, 0.10),
+(30, 15, 29, 0.10),
+(31, 16, 25, 0.15),
+(32, 16, 26, 1.00),
+(33, 17, 31, 0.10),
+(34, 17, 32, 0.10),
+(35, 18, 25, 0.25),
+(36, 18, 26, 1.00);
 
 -- --------------------------------------------------------
 
@@ -599,43 +512,43 @@ ALTER TABLE `admins`
 -- AUTO_INCREMENT for table `bookings`
 --
 ALTER TABLE `bookings`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=35;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=36;
 
 --
 -- AUTO_INCREMENT for table `employees`
 --
 ALTER TABLE `employees`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
 
 --
 -- AUTO_INCREMENT for table `employee_schedules`
 --
 ALTER TABLE `employee_schedules`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=31;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=32;
 
 --
 -- AUTO_INCREMENT for table `products`
 --
 ALTER TABLE `products`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=73;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=34;
 
 --
 -- AUTO_INCREMENT for table `restocks`
 --
 ALTER TABLE `restocks`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=56;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
 
 --
 -- AUTO_INCREMENT for table `services`
 --
 ALTER TABLE `services`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=19;
 
 --
 -- AUTO_INCREMENT for table `service_products`
 --
 ALTER TABLE `service_products`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=104;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=37;
 
 --
 -- AUTO_INCREMENT for table `service_reports`

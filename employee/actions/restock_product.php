@@ -2,14 +2,12 @@
 session_start();
 include '../../db_conn.php';
 
-// Verify authentication
 if (!isset($_SESSION['user_id'])) {
     header("Location: ../../login.php");
     exit();
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    // Validate inputs
     $product_id = filter_input(INPUT_POST, 'product_id', FILTER_VALIDATE_INT);
     $quantity = filter_input(INPUT_POST, 'quantity', FILTER_VALIDATE_INT, [
         'options' => ['min_range' => 1]
@@ -17,18 +15,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $supplier_id = filter_input(INPUT_POST, 'supplier_id', FILTER_VALIDATE_INT);
     $restocked_by = $_SESSION['user_id'];
 
-    // Additional validation
     if (!$product_id || !$quantity) {
         $_SESSION['error'] = "Invalid input data! Please provide valid product and quantity.";
         header("Location: ../manage_inventory.php");
         exit();
     }
 
-    // Start transaction
     $conn->begin_transaction();
     
     try {
-        // 1. Verify product exists
         $check_stmt = $conn->prepare("SELECT id FROM products WHERE id = ?");
         $check_stmt->bind_param("i", $product_id);
         $check_stmt->execute();
@@ -39,7 +34,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         $check_stmt->close();
 
-        // 2. Update product stock
         $update_stmt = $conn->prepare("UPDATE products 
                                      SET stock = stock + ?, 
                                      last_restocked_at = NOW() 
@@ -52,7 +46,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         $update_stmt->close();
 
-        // 3. Record restock
         $insert_stmt = $conn->prepare("INSERT INTO restocks 
                                      (product_id, quantity, supplier_id, restocked_by) 
                                      VALUES (?, ?, ?, ?)");

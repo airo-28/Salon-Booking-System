@@ -9,7 +9,6 @@ include __DIR__ . '/assets/partials/header.php';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo $pageTitle; ?> – Gwen's Salon</title>
-    <!-- CSS Libraries -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link
         href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@700&family=Lato:wght@300;400;700&display=swap"
@@ -20,7 +19,6 @@ include __DIR__ . '/assets/partials/header.php';
         href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Merriweather:wght@400;700&family=Lato:wght@300;400;700&display=swap"
         rel="stylesheet">
     <style>
-        /* inline same core styles from index */
         :root {
             --primary: #4A148C;
             --secondary: #7B1FA2;
@@ -28,7 +26,6 @@ include __DIR__ . '/assets/partials/header.php';
             --gold: #FFD700;
         }
 
-        /* Add this under your existing :root variables */
         .navbar {
             background: rgba(255, 255, 255, 0.98) !important;
             backdrop-filter: blur(10px);
@@ -80,7 +77,6 @@ include __DIR__ . '/assets/partials/header.php';
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
         }
 
-        /* Mobile Menu */
         @media (max-width: 991px) {
             .navbar-collapse {
                 background: rgba(255, 255, 255, 0.98);
@@ -199,7 +195,6 @@ include __DIR__ . '/assets/partials/header.php';
 <body>
 
     <main class="mt-5 pt-5">
-        <!-- Our Legacy -->
         <section class="py-5 text-center" data-aos="fade-up">
             <h1 class="section-title mb-4">Our <span class="highlight">Legacy</span></h1>
             <div class="container px-4">
@@ -226,7 +221,6 @@ include __DIR__ . '/assets/partials/header.php';
             </div>
         </section>
 
-        <!-- CEO Profile -->
         <section class="py-5 bg-light" data-aos="fade-up">
             <div class="container d-flex flex-wrap align-items-center">
                 <div class="col-lg-5 mb-4" data-aos="fade-right">
@@ -257,7 +251,6 @@ include __DIR__ . '/assets/partials/header.php';
             </div>
         </section>
 
-        <!-- Meet Our Team -->
         <section class="py-5 text-center" data-aos="fade-up">
             <h2 class="section-title mb-4">Meet Our <span class="highlight">Team</span></h2>
             <p class="lead mb-5" data-aos="fade-up" data-aos-delay="100">
@@ -290,9 +283,6 @@ include __DIR__ . '/assets/partials/header.php';
         </section>
     </main>
 
-
-
-    <!-- JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
     <script>
@@ -300,7 +290,6 @@ include __DIR__ . '/assets/partials/header.php';
     </script>
 
     <script>
-        // Header Scroll Effect
         window.addEventListener('scroll', function () {
             const navbar = document.querySelector('.navbar');
             if (window.scrollY > 50) {

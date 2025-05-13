@@ -6,13 +6,11 @@ if (session_status() === PHP_SESSION_NONE) {
 $pageTitle = "Manage Employees";
 include '../db_conn.php';
 
-// Redirect to login if not an admin
 if (!isset($_SESSION['user_id']) || !isset($_SESSION['is_admin'])) {
     header("Location: ../login.php");
     exit();
 }
 
-// Get all employees
 $employees_query = "SELECT * FROM employees ORDER BY id";
 $employees_result = $conn->query($employees_query);
 $conn->close();
@@ -105,6 +103,12 @@ $conn->close();
                                                 data-fullname="<?= htmlspecialchars($employee['full_name']) ?>">
                                             <i class="fas fa-calendar-alt"></i> Schedule
                                         </button>
+                                        <button class="btn btn-sm btn-outline-danger delete-employee"
+                                                data-bs-toggle="modal" 
+                                                data-bs-target="#deleteEmployeeModal"
+                                                data-id="<?= $employee['id'] ?>">
+                                            <i class="fas fa-trash"></i> Delete
+                                        </button>
                                     </td>
                                 </tr>
                                 <?php endwhile; ?>
@@ -124,7 +128,6 @@ $conn->close();
     </div>
 </div>
 
-<!-- Add Employee Modal -->
 <div class="modal fade" id="addEmployeeModal" tabindex="-1" aria-labelledby="addEmployeeModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
@@ -168,7 +171,6 @@ $conn->close();
     </div>
 </div>
 
-<!-- Edit Employee Modal -->
 <div class="modal fade" id="editEmployeeModal" tabindex="-1" aria-labelledby="editEmployeeModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
@@ -212,7 +214,28 @@ $conn->close();
     </div>
 </div>
 
-<!-- Manage Schedule Modal -->
+<div class="modal fade" id="deleteEmployeeModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Confirm Deletion</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form action="actions/delete_employee.php" method="POST">
+                <div class="modal-body">
+                    <input type="hidden" name="employee_id" id="deleteEmployeeId">
+                    <p>Are you sure you want to delete this employee?</p>
+                    <p class="text-danger">This action cannot be undone!</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-danger">Delete Employee</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
 <div class="modal fade" id="manageScheduleModal" tabindex="-1" aria-labelledby="manageScheduleModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
@@ -259,7 +282,6 @@ $conn->close();
                                 </tr>
                             </thead>
                             <tbody id="scheduleTableBody">
-                                <!-- Schedule entries will be loaded here via AJAX -->
                             </tbody>
                         </table>
                     </div>
@@ -277,12 +299,10 @@ $conn->close();
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script>
 $(document).ready(function() {
-    // Auto-dismiss alerts after 5 seconds
     setTimeout(function() {
         $('.alert').alert('close');
     }, 5000);
 
-    // Handle edit employee button click
     $('.edit-employee').click(function() {
         const id = $(this).data('id');
         const fullname = $(this).data('fullname');
@@ -299,7 +319,6 @@ $(document).ready(function() {
         $('#editEmployeeModal').modal('show');
     });
     
-    // Handle manage schedule button click
     $('.manage-schedule').click(function() {
         const employeeId = $(this).data('id');
         const employeeName = $(this).data('fullname');
@@ -307,13 +326,11 @@ $(document).ready(function() {
         $('#schedule_employee_id').val(employeeId);
         $('#employeeName').text(employeeName);
         
-        // Load existing schedules
         loadEmployeeSchedules(employeeId);
         
         $('#manageScheduleModal').modal('show');
     });
     
-    // Function to load employee schedules
     function loadEmployeeSchedules(employeeId) {
         $.ajax({
             url: 'actions/get_employee_schedules.php',
@@ -328,9 +345,14 @@ $(document).ready(function() {
         });
     }
     
-    // Set today's date as default for schedule date
     const today = new Date().toISOString().split('T')[0];
     $('#work_date').val(today);
+});
+
+// Handle delete button clicks
+$('.delete-employee').click(function() {
+    const employeeId = $(this).data('id');
+    $('#deleteEmployeeId').val(employeeId);
 });
 </script>
 </body>

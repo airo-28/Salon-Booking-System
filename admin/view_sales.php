@@ -10,7 +10,6 @@ if (!isset($_SESSION['user_id'])) {
     exit();
 }
 
-// Fetch sales data for the last 7 days
 $dailySales = $conn->query("
     SELECT 
         DATE(report_date) as day,
@@ -21,7 +20,6 @@ $dailySales = $conn->query("
     ORDER BY day ASC
 ")->fetch_all(MYSQLI_ASSOC);
 
-// Fetch top 5 services by revenue
 $topServices = $conn->query("
     SELECT 
         service_name,
@@ -32,7 +30,6 @@ $topServices = $conn->query("
     LIMIT 5
 ")->fetch_all(MYSQLI_ASSOC);
 
-// Fetch monthly sales for the year
 $monthlySales = $conn->query("
     SELECT 
         DATE_FORMAT(report_date, '%Y-%m') as month,
@@ -145,11 +142,9 @@ $monthlySales = $conn->query("
     </div>
 </div>
 
-<!-- Include Chart.js -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <script>
-// Daily Sales Chart
 const dailyCtx = document.getElementById('dailySalesChart').getContext('2d');
 new Chart(dailyCtx, {
     type: 'bar',
@@ -189,7 +184,6 @@ new Chart(dailyCtx, {
     }
 });
 
-// Monthly Sales Chart
 const monthlyCtx = document.getElementById('monthlySalesChart').getContext('2d');
 new Chart(monthlyCtx, {
     type: 'line',

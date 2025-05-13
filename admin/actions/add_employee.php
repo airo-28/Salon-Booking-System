@@ -13,17 +13,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_employee'])) {
     $contact = $conn->real_escape_string($_POST['contact']);
     $username = $conn->real_escape_string($_POST['username']);
     $password = password_hash($conn->real_escape_string($_POST['password']), PASSWORD_DEFAULT);
-    
-    $query = "INSERT INTO employees (full_name, role, contact, username, password) 
-              VALUES ('$full_name', '$role', '$contact', '$username', '$password')";
-    
-    if ($conn->query($query)) {
+
+    $conn->begin_transaction();
+
+    try {
+        $query = "INSERT INTO employees (full_name, role, contact, username, password) 
+                  VALUES ('$full_name', '$role', '$contact', '$username', '$password')";
+
+        if (!$conn->query($query)) {
+            throw new Exception("Insert failed: " . $conn->error);
+        }
+
+        $conn->commit(); 
         $_SESSION['alert_message'] = "Employee '{$full_name}' added successfully!";
-    } else {
-        $_SESSION['service_message'] = "Failed to add employee. Please try again.";
+    } catch (Exception $e) {
+        $conn->rollback(); 
+        $_SESSION['alert_message'] = "Failed to add employee. Error: " . $e->getMessage();
     }
+
     $conn->close();
-    header("Location: ../admin.php");
+    header("Location: ../index.php");
     exit();
 }
 ?>

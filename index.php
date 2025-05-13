@@ -9,7 +9,6 @@ include __DIR__ . '/assets/partials/header.php';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo $pageTitle; ?> – Gwen's Salon</title>
-    <!-- CSS Libraries -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link
         href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@700&family=Lato:wght@300;400;700&display=swap"
@@ -21,7 +20,6 @@ include __DIR__ . '/assets/partials/header.php';
         href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Merriweather:wght@400;700&family=Lato:wght@300;400;700&display=swap"
         rel="stylesheet">
     <style>
-        /* Core Styles */
         :root {
             --primary: #4A148C;
             --secondary: #7B1FA2;
@@ -29,7 +27,6 @@ include __DIR__ . '/assets/partials/header.php';
             --gold: #FFD700;
         }
 
-        /* Add this under your existing :root variables */
         .navbar {
             background: rgba(255, 255, 255, 0.98) !important;
             backdrop-filter: blur(10px);
@@ -99,7 +96,6 @@ include __DIR__ . '/assets/partials/header.php';
             padding: 0;
         }
 
-        /* Navbar */
         .navbar {
             background: rgba(255, 255, 255, 0.98) !important;
             backdrop-filter: blur(10px);
@@ -134,7 +130,6 @@ include __DIR__ . '/assets/partials/header.php';
             width: 100%;
         }
 
-        /* Hero */
         .hero-swiper {
             height: 100vh;
             min-height: 800px;
@@ -182,7 +177,6 @@ include __DIR__ . '/assets/partials/header.php';
             box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
         }
 
-        /* Services */
         .service-card {
             border-radius: 15px;
             overflow: hidden;
@@ -220,7 +214,6 @@ include __DIR__ . '/assets/partials/header.php';
             font-weight: 700;
         }
 
-        /* Story */
         .story-section {
             background: linear-gradient(45deg, #fff 0%, #f8f5ff 100%);
             padding: 6rem 0;
@@ -279,12 +272,9 @@ include __DIR__ . '/assets/partials/header.php';
 
 <body>
     <main>
-        <!-- Hero -->
         <section class="hero-section">
             <div class="swiper hero-swiper" data-aos="fade-up">
                 <div class="swiper-wrapper">
-
-                    <!-- Slide 1: Hairstyle -->
                     <div class="swiper-slide" style="background-image:url('assets/images/gallery/slide1.png')">
                         <div class="slide-content" data-aos="fade-down" data-aos-delay="200">
                             <h1 class="display-1 elegant-heading">Elegant <span class="highlight">Hairstyles</span></h1>
@@ -296,7 +286,6 @@ include __DIR__ . '/assets/partials/header.php';
                         </div>
                     </div>
 
-                    <!-- Slide 2: Wax -->
                     <div class="swiper-slide" style="background-image:url('assets/images/gallery/second.png')">
                         <div class="slide-content" data-aos="fade-up" data-aos-delay="200">
                             <h1 class="display-1 elegant-heading">Smooth <span class="highlight">Wax Services</span>
@@ -308,7 +297,6 @@ include __DIR__ . '/assets/partials/header.php';
                         </div>
                     </div>
 
-                    <!-- Slide 3: Skincare -->
                     <div class="swiper-slide" style="background-image:url('assets/images/gallery/third.png')">
                         <div class="slide-content" data-aos="fade-left" data-aos-delay="200">
                             <h1 class="display-1 elegant-heading">Radiant <span class="highlight">Skincare</span></h1>
@@ -320,74 +308,56 @@ include __DIR__ . '/assets/partials/header.php';
 
                 </div>
 
-                <!-- Swiper Buttons -->
                 <div class="swiper-button-next"></div>
                 <div class="swiper-button-prev"></div>
                 <div class="swiper-pagination"></div>
             </div>
 
-            <!-- Hero Extra Styles -->
             <style>
-                /* Elegant Font */
                 @import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@400&family=Open+Sans:wght@300&display=swap');
 
                 .elegant-heading {
                     font-family: 'Merriweather', serif;
                     font-weight: 400;
-                    /* Non-bold for a more elegant feel */
                     text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.1);
                 }
 
                 .swiper-slide .slide-content {
                     max-width: 750px;
-                    /* Wider content area */
                     padding: 3rem;
-                    /* More padding */
                     background: rgba(0, 0, 0, 0.2);
-                    /* Weakened background blur */
                     border-radius: 30px;
-                    /* More rounded corners */
                     backdrop-filter: blur(2px);
-                    /* Weakened blur effect */
                     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
-                    /* Stronger shadow */
                 }
 
                 .slide-content p {
                     margin-bottom: 0.75rem;
-                    /* Slightly larger spacing */
                 }
 
                 .swiper-button-next,
                 .swiper-button-prev {
                     color: #9c27b0;
-                    /* Primary color */
                 }
 
                 .swiper-pagination-bullet-active {
                     background-color: #9c27b0;
-                    /* Primary color */
                 }
 
-                /* Text Size Adjustments */
                 .display-1 {
                     font-size: 4.5rem;
-                    /* Larger heading */
                 }
 
                 .fs-3 {
                     font-size: 1.5rem;
-                    /* Larger subheading */
                 }
 
                 .fs-4 {
                     font-size: 1.25rem;
-                    /* Larger body text */
                 }
             </style>
         </section>
 
-        <!-- Services -->
         <section class="py-5" data-aos="fade-up" data-aos-duration="800">
             <div class="container py-5">
                 <div class="text-center mb-5" data-aos="fade-down">
@@ -416,7 +386,6 @@ include __DIR__ . '/assets/partials/header.php';
                     ?>
                 </div>
 
-                <!-- Add this new button section -->
                 <div class="text-center mt-5" data-aos="fade-up" data-aos-delay="400">
                     <a href="services.php" class="btn btn-premium btn-lg">
                         <i class="fas fa-spa me-2"></i>View All Services
@@ -425,7 +394,6 @@ include __DIR__ . '/assets/partials/header.php';
             </div>
         </section>
 
-        <!-- Our Story -->
         <section class="story-section" data-aos="fade-up" data-aos-duration="1000">
             <div class="container">
                 <div class="row align-items-center">
@@ -449,7 +417,6 @@ include __DIR__ . '/assets/partials/header.php';
         </section>
     </main>
 
-    <!-- JS Libraries -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://unpkg.com/swiper@8/swiper-bundle.min.js"></script>
     <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
@@ -458,7 +425,6 @@ include __DIR__ . '/assets/partials/header.php';
         new Swiper('.hero-swiper', { effect: 'coverflow', grabCursor: true, centeredSlides: true, slidesPerView: 'auto', coverflowEffect: { rotate: 20, stretch: 0, depth: 300, modifier: 1, slideShadows: true }, pagination: { el: '.swiper-pagination', clickable: true }, navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' }, autoplay: { delay: 5000, disableOnInteraction: false }, loop: true, speed: 1000 });
     </script>
     <script>
-        // Header Scroll Effect
         window.addEventListener('scroll', function () {
             const navbar = document.querySelector('.navbar');
             if (window.scrollY > 50) {

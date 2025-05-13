@@ -11,17 +11,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $product_id = filter_input(INPUT_POST, 'product_id', FILTER_VALIDATE_INT);
     
     if ($product_id) {
-        // Start transaction
         $conn->begin_transaction();
         
         try {
-            // First delete from service_products
             $conn->query("DELETE FROM service_products WHERE product_id = $product_id");
             
-            // Then delete restocks
             $conn->query("DELETE FROM restocks WHERE product_id = $product_id");
             
-            // Finally delete the product
             $stmt = $conn->prepare("DELETE FROM products WHERE id = ?");
             $stmt->bind_param("i", $product_id);
             $stmt->execute();

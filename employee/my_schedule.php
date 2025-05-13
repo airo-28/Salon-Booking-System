@@ -4,16 +4,13 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 include '../db_conn.php';
 
-// Verify authentication
 if (!isset($_SESSION['user_id'])) {
     header("Location: ../login.php");
     exit();
 }
 
-// Get current employee ID from session
 $employee_id = $_SESSION['user_id'];
 
-// Fetch employee details with additional information
 $employee = $conn->query("
     SELECT e.full_name, e.role, e.contact, 
            COUNT(DISTINCT b.id) as total_appointments,
@@ -24,12 +21,10 @@ $employee = $conn->query("
     GROUP BY e.id
 ")->fetch_assoc();
 
-// Handle week navigation
 $week_param = isset($_GET['week']) ? $_GET['week'] : null;
 $current_week = $week_param ? date('Y-m-d', strtotime('monday this week', strtotime($week_param))) : date('Y-m-d', strtotime('monday this week'));
 $end_week = date('Y-m-d', strtotime('sunday this week', strtotime($current_week)));
 
-// Fetch current schedule with additional details
 $schedule = $conn->query("
     SELECT 
         work_date,
@@ -48,7 +43,6 @@ $schedule = $conn->query("
     ORDER BY work_date, start_time
 ")->fetch_all(MYSQLI_ASSOC);
 
-// Fetch upcoming appointments for the current week
 $appointments = $conn->query("
     SELECT 
         b.id,
@@ -145,10 +139,7 @@ $pageTitle = "My Schedule";
             <div class="col-md-6">
                 <div class="card shadow-sm h-100">
                     <div class="card-body">
-                        <div class="d-flex align-items-center">
-                            <div class="flex-shrink-0">
-                                <img src="../assets/default-avatar.jpg" alt="Profile" class="rounded-circle" width="80" height="80">
-                            </div>
+                        <div class="d-flex align-items-center"> 
                             <div class="flex-grow-1 ms-3">
                                 <h5 class="card-title mb-1">
                                     <?= htmlspecialchars($employee['full_name']) ?>
@@ -190,7 +181,6 @@ $pageTitle = "My Schedule";
 
         <div class="row g-3">
             <?php
-            // Generate week days
             $current_date = $current_week;
             while (strtotime($current_date) <= strtotime($end_week)) :
                 $day_schedule = array_filter($schedule, function($item) use ($current_date) {
@@ -298,7 +288,6 @@ $pageTitle = "My Schedule";
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
     <script>
-    // Week navigation
     document.getElementById('currentWeek').addEventListener('click', function() {
         window.location.href = 'my_schedule.php';
     });
@@ -321,14 +310,12 @@ $pageTitle = "My Schedule";
         window.location.href = `my_schedule.php?week=${nextWeek.toISOString().split('T')[0]}`;
     });
 
-    // Handle week parameter
     const urlParams = new URLSearchParams(window.location.search);
     if (urlParams.has('week')) {
         document.getElementById('currentWeek').classList.remove('btn-outline-primary');
         document.getElementById('currentWeek').classList.add('btn-outline-secondary');
     }
 
-    // Auto-update current time indicator for today's shifts
     function updateTimeIndicators() {
         const now = new Date();
         const currentHour = now.getHours();
@@ -359,7 +346,6 @@ $pageTitle = "My Schedule";
         });
     }
 
-    // Update every minute
     updateTimeIndicators();
     setInterval(updateTimeIndicators, 60000);
     </script>

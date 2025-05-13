@@ -4,13 +4,11 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 include '../db_conn.php';
 
-// Verify employee is logged in
 if (!isset($_SESSION['user_id'])) {
     header("Location: ../login.php");
     exit();
 }
 
-// Fetch all services grouped by category
 $result = $conn->query("SELECT * FROM services ORDER BY category, name ASC");
 $services = [];
 while ($service = $result->fetch_assoc()) {
@@ -69,7 +67,7 @@ while ($service = $result->fetch_assoc()) {
                 <div class="col-md-4 mb-4">
                     <div class="card shadow-sm h-100">
                         <?php if ($service['image']): ?>
-                            <img src="../uploads/services/<?= htmlspecialchars($service['image']) ?>" class="card-img-top" alt="<?= htmlspecialchars($service['name']) ?>">
+                            <img src="uploads/services/<?= htmlspecialchars($service['image']) ?>" class="card-img-top" alt="<?= htmlspecialchars($service['name']) ?>">
                         <?php else: ?>
                             <div class="card-img-top bg-light d-flex align-items-center justify-content-center">
                                 <i class="fas fa-spa fa-4x text-muted"></i>
@@ -112,7 +110,6 @@ while ($service = $result->fetch_assoc()) {
     <?php endforeach; ?>
 </div>
 
-<!-- Add Service Modal -->
 <div class="modal fade" id="addServiceModal" tabindex="-1" aria-labelledby="addServiceModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
@@ -162,7 +159,6 @@ while ($service = $result->fetch_assoc()) {
     </div>
 </div>
 
-<!-- Edit Service Modal -->
 <div class="modal fade" id="editServiceModal" tabindex="-1" aria-labelledby="editServiceModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
@@ -174,29 +170,29 @@ while ($service = $result->fetch_assoc()) {
                 <div class="modal-body">
                     <input type="hidden" name="service_id" id="editServiceId">
                     <div class="mb-3">
-                        <label for="serviceName" class="form-label">Service Name</label>
-                        <input type="text" class="form-control" id="serviceName" name="name" required>
+                        <label for="editServiceName" class="form-label">Service Name</label>
+                        <input type="text" class="form-control" id="editServiceName" name="name" required>
                     </div>
                     <div class="mb-3">
-                        <label for="serviceCategory" class="form-label">Category</label>
-                        <input type="text" class="form-control" id="serviceCategory" name="category">
+                        <label for="editServiceCategory" class="form-label">Category</label>
+                        <input type="text" class="form-control" id="editServiceCategory" name="category">
                     </div>
                     <div class="row">
                         <div class="col-md-6 mb-3">
-                            <label for="servicePrice" class="form-label">Price</label>
+                            <label for="editServicePrice" class="form-label">Price</label>
                             <div class="input-group">
                                 <span class="input-group-text">₱</span>
-                                <input type="number" step="0.01" class="form-control" id="servicePrice" name="price" required>
+                                <input type="number" step="0.01" class="form-control" id="editServicePrice" name="price" required>
                             </div>
                         </div>
                         <div class="col-md-6 mb-3">
-                            <label for="serviceDuration" class="form-label">Duration</label>
-                            <input type="text" class="form-control" id="serviceDuration" name="duration">
+                            <label for="editServiceDuration" class="form-label">Duration</label>
+                            <input type="text" class="form-control" id="editServiceDuration" name="duration">
                         </div>
                     </div>
                     <div class="mb-3">
-                        <label for="serviceDescription" class="form-label">Description</label>
-                        <textarea class="form-control" id="serviceDescription" name="description" rows="3"></textarea>
+                        <label for="editServiceDescription" class="form-label">Description</label>
+                        <textarea class="form-control" id="editServiceDescription" name="description" rows="3"></textarea>
                     </div>
                     <div class="mb-3">
                         <label for="serviceImage" class="form-label">Service Image</label>
@@ -216,7 +212,6 @@ while ($service = $result->fetch_assoc()) {
     </div>
 </div>
 
-<!-- Delete Service Modal -->
 <div class="modal fade" id="deleteServiceModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
@@ -255,7 +250,6 @@ while ($service = $result->fetch_assoc()) {
     if (file) {
         const reader = new FileReader();
         reader.onload = function(event) {
-            // Create preview if it doesn't exist
             let preview = document.getElementById('addServiceImagePreview');
             if (!preview) {
                 preview = document.createElement('img');
@@ -289,28 +283,54 @@ while ($service = $result->fetch_assoc()) {
         }
     });
 
-    // Fill edit modal with service data
-    document.querySelectorAll('.edit-service').forEach(button => {
-        button.addEventListener('click', () => {
-            document.getElementById('editServiceId').value = button.getAttribute('data-id');
-            document.getElementById('serviceName').value = button.getAttribute('data-name');
-            document.getElementById('serviceCategory').value = button.getAttribute('data-category');
-            document.getElementById('servicePrice').value = button.getAttribute('data-price');
-            document.getElementById('serviceDuration').value = button.getAttribute('data-duration');
-            document.getElementById('serviceDescription').value = button.getAttribute('data-description');
+   document.querySelectorAll('.edit-service').forEach(button => {
+    button.addEventListener('click', function() {
+        // Store all the data attributes
+        const serviceData = {
+            id: this.getAttribute('data-id'),
+            name: this.getAttribute('data-name'),
+            category: this.getAttribute('data-category'),
+            price: this.getAttribute('data-price'),
+            duration: this.getAttribute('data-duration'),
+            description: this.getAttribute('data-description'),
+            image: this.getAttribute('data-image')
+        };
 
-            const image = button.getAttribute('data-image');
+        // Get the modal instance
+        const editModal = document.getElementById('editServiceModal');
+        const modal = bootstrap.Modal.getInstance(editModal) || new bootstrap.Modal(editModal);
+
+        // Set up a one-time listener for when the modal is shown
+        editModal.addEventListener('shown.bs.modal', function modalShown() {
+            // Populate all fields
+            document.getElementById('editServiceId').value = serviceData.id;
+            document.getElementById('editServiceName').value = serviceData.name;
+            document.getElementById('editServiceCategory').value = serviceData.category;
+            document.getElementById('editServicePrice').value = serviceData.price;
+            document.getElementById('editServiceDuration').value = serviceData.duration;
+            document.getElementById('editServiceDescription').value = serviceData.description;
+            
+            // Update the title
+            document.getElementById('editingServiceName').textContent = serviceData.name;
+
+            // Handle image preview
             const preview = document.getElementById('currentImagePreview');
-            if (image) {
-                preview.src = '../uploads/services/' + image;
+            if (serviceData.image) {
+                preview.src = '../uploads/services/' + serviceData.image;
                 preview.classList.remove('d-none');
             } else {
                 preview.classList.add('d-none');
             }
-        });
-    });
+            
+            // Remove this listener after it runs once
+            editModal.removeEventListener('shown.bs.modal', modalShown);
+        }, { once: true });
 
-    // Fill delete modal with service ID
+        // Show the modal
+        modal.show();
+    });
+});
+
 document.querySelectorAll('.delete-service').forEach(button => {
     button.addEventListener('click', () => {
         document.getElementById('deleteServiceId').value = button.getAttribute('data-id');

@@ -3,48 +3,71 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
+
+
 $pageTitle = "Appointment History";
 include '../db_conn.php';
 
-// Redirect to login if not an admin
+
+
+// Check authentication and admin status
 if (!isset($_SESSION['user_id'])) {
     header("Location: ../login.php");
     exit();
 }
 
-// Get filter parameters
-$status_filter = isset($_GET['status']) ? $_GET['status'] : 'all';
-$date_from = isset($_GET['date_from']) ? $_GET['date_from'] : '';
-$date_to = isset($_GET['date_to']) ? $_GET['date_to'] : '';
+// Sanitize input parameters
+$status_filter = isset($_GET['status']) ? htmlspecialchars($_GET['status']) : 'all';
+$date_from = isset($_GET['date_from']) ? htmlspecialchars($_GET['date_from']) : '';
+$date_to = isset($_GET['date_to']) ? htmlspecialchars($_GET['date_to']) : '';
 
-// Build base query
+// Main query with prepared statements
 $query = "SELECT b.*, e.full_name AS employee_name 
           FROM bookings b 
           LEFT JOIN employees e ON b.employee_id = e.id";
 
-// Add filters
+$params = [];
+$types = '';
 $where = [];
+
 if ($status_filter != 'all') {
-    $where[] = "b.status = '" . $conn->real_escape_string($status_filter) . "'";
+    $where[] = "b.status = ?";
+    $params[] = $status_filter;
+    $types .= 's';
 }
 
 if (!empty($date_from)) {
-    $where[] = "b.appointment_date >= '" . $conn->real_escape_string($date_from) . "'";
+    $where[] = "b.appointment_date >= ?";
+    $params[] = $date_from;
+    $types .= 's';
 }
 
 if (!empty($date_to)) {
-    $where[] = "b.appointment_date <= '" . $conn->real_escape_string($date_to) . "'";
+    $where[] = "b.appointment_date <= ?";
+    $params[] = $date_to;
+    $types .= 's';
 }
 
 if (!empty($where)) {
     $query .= " WHERE " . implode(" AND ", $where);
 }
 
-// Complete query
 $query .= " ORDER BY b.appointment_date DESC, b.appointment_time DESC";
-$result = $conn->query($query);
 
-// Get appointment statistics
+try {
+    $stmt = $conn->prepare($query);
+    if (!empty($params)) {
+        $stmt->bind_param($types, ...$params);
+    }
+    $stmt->execute();
+    $result = $stmt->get_result();
+} catch (Exception $e) {
+    $_SESSION['alert_message'] = "Error loading appointments: " . $e->getMessage();
+    header("Location: appointment_history.php");
+    exit();
+}
+
+// Stats query with same filters
 $stats_query = "SELECT
                 COUNT(*) as total,
                 SUM(CASE WHEN status = 'Completed' THEN 1 ELSE 0 END) as completed,
@@ -52,32 +75,95 @@ $stats_query = "SELECT
                 SUM(CASE WHEN status = 'Approved' THEN 1 ELSE 0 END) as upcoming,
                 SUM(CASE WHEN status = 'Pending' THEN 1 ELSE 0 END) as pending
                 FROM bookings";
-$stats = $conn->query($stats_query)->fetch_assoc();
+
+if (!empty($where)) {
+    $stats_query .= " WHERE " . implode(" AND ", $where);
+}
+
+try {
+    if (!empty($where)) {
+        $stats_stmt = $conn->prepare($stats_query);
+        $stats_stmt->bind_param($types, ...$params);
+        $stats_stmt->execute();
+        $stats = $stats_stmt->get_result()->fetch_assoc();
+    } else {
+        $stats = $conn->query($stats_query)->fetch_assoc();
+    }
+} catch (Exception $e) {
+    $stats = [
+        'total' => 0,
+        'completed' => 0,
+        'cancelled' => 0,
+        'upcoming' => 0,
+        'pending' => 0
+    ];
+}
 ?>
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Appointment History - Admin</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><?= htmlspecialchars($pageTitle) ?> - Admin</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" rel="stylesheet">
     <style>
         .stat-card {
             transition: transform 0.2s;
+            border-radius: 10px;
         }
         .stat-card:hover {
             transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
         }
         .table-hover tbody tr:hover {
             background-color: rgba(0, 0, 0, 0.02);
+        }
+        .badge-completed {
+            background-color: #28a745;
+        }
+        .badge-cancelled {
+            background-color: #dc3545;
+        }
+        .badge-upcoming {
+            background-color: #17a2b8;
+        }
+        .badge-pending {
+            background-color: #ffc107;
+            color: #212529;
+        }
+        @media (max-width: 768px) {
+            .appointment-history-content {
+                margin-top: 0 !important;
+                padding-top: 20px;
+            }
+            .card-body {
+                padding: 1rem;
+            }
+            table {
+                display: block;
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+            .stat-card {
+                margin-bottom: 15px;
+            }
+        }
+        #loading-spinner {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1000;
         }
     </style>
 </head>
 <body>
 
-  <?php if (isset($_SESSION['alert_message'])): ?>
+<?php if (isset($_SESSION['alert_message'])): ?>
     <script>
     alert("<?= $_SESSION['alert_message'] ?>");
     </script>
@@ -92,13 +178,12 @@ $stats = $conn->query($stats_query)->fetch_assoc();
             <h1 class="mb-0"><i class="fas fa-history me-2"></i>Appointment History</h1>
         </div>
 
-        <!-- Statistics Cards -->
         <div class="row g-3 mb-4" id="stats-container">
             <div class="col-xl-3 col-md-6">
                 <div class="card border-0 shadow-sm h-100 stat-card">
                     <div class="card-body text-center py-3">
                         <h3 class="text-primary mb-1"><?= $stats['total'] ?></h3>
-                        <p class="text-muted mb-0 small">Total</p>
+                        <p class="text-muted mb-0 small">Total Appointments</p>
                     </div>
                 </div>
             </div>
@@ -113,7 +198,7 @@ $stats = $conn->query($stats_query)->fetch_assoc();
             <div class="col-xl-3 col-md-6">
                 <div class="card border-0 shadow-sm h-100 stat-card">
                     <div class="card-body text-center py-3">
-                        <h3 class="text-warning mb-1"><?= $stats['upcoming'] ?></h3>
+                        <h3 class="text-info mb-1"><?= $stats['upcoming'] ?></h3>
                         <p class="text-muted mb-0 small">Upcoming</p>
                     </div>
                 </div>
@@ -128,7 +213,6 @@ $stats = $conn->query($stats_query)->fetch_assoc();
             </div>
         </div>
 
-        <!-- Filter Section -->
         <div class="card border-0 shadow-sm mb-4">
             <div class="card-body py-3">
                 <form id="history-filter-form" class="row g-3 align-items-center">
@@ -162,11 +246,10 @@ $stats = $conn->query($stats_query)->fetch_assoc();
             </div>
         </div>
 
-        <!-- Appointment Table -->
         <div class="card border-0 shadow-sm">
             <div class="card-body p-0">
                 <div class="table-responsive">
-                    <table class="table table-hover mb-0">
+                    <table class="table table-hover mb-0" id="appointments-table">
                         <thead class="table-light">
                             <tr>
                                 <th class="py-2">Date & Time</th>
@@ -198,10 +281,10 @@ $stats = $conn->query($stats_query)->fetch_assoc();
                                     </td>
                                     <td class="py-2"><?= $row['employee_name'] ?? 'Unassigned' ?></td>
                                     <td class="py-2">
-                                        <span class="badge rounded-pill py-1 px-2 bg-<?= 
-                                            $row['status'] == 'Completed' ? 'success' : 
-                                            ($row['status'] == 'Cancelled' ? 'danger' : 
-                                            ($row['status'] == 'Approved' ? 'primary' : 'warning')) ?>">
+                                        <span class="badge rounded-pill py-1 px-2 <?= 
+                                            $row['status'] == 'Completed' ? 'badge-completed' : 
+                                            ($row['status'] == 'Cancelled' ? 'badge-cancelled' : 
+                                            ($row['status'] == 'Approved' ? 'badge-upcoming' : 'badge-pending')) ?>">
                                             <?= $row['status'] ?>
                                         </span>
                                     </td>
@@ -237,49 +320,95 @@ $stats = $conn->query($stats_query)->fetch_assoc();
     </div>
 </div>
 
+<div id="loading-spinner" class="spinner-border text-primary" role="status">
+    <span class="visually-hidden">Loading...</span>
+</div>
+
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
 <script>
-// Initialize date pickers
-flatpickr("#date_from", {
-    dateFormat: "Y-m-d",
-    maxDate: document.getElementById('date_to').value || null
-});
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize date pickers
+    flatpickr("#date_from", {
+        dateFormat: "Y-m-d",
+        maxDate: document.getElementById('date_to').value || null,
+        onChange: function(selectedDates, dateStr) {
+            document.getElementById('date_to')._flatpickr.set('minDate', dateStr);
+        }
+    });
 
-flatpickr("#date_to", {
-    dateFormat: "Y-m-d",
-    minDate: document.getElementById('date_from').value || null
-});
+    flatpickr("#date_to", {
+        dateFormat: "Y-m-d",
+        minDate: document.getElementById('date_from').value || null,
+        onChange: function(selectedDates, dateStr) {
+            document.getElementById('date_from')._flatpickr.set('maxDate', dateStr);
+        }
+    });
 
-// Update date constraints when one changes
-document.getElementById('date_from').addEventListener('change', function() {
-    document.getElementById('date_to')._flatpickr.set('minDate', this.value);
-});
-
-document.getElementById('date_to').addEventListener('change', function() {
-    document.getElementById('date_from')._flatpickr.set('maxDate', this.value);
-});
-
-// AJAX form submission
-document.getElementById('history-filter-form').addEventListener('submit', function(e) {
+    // Filter form submission with AJAX
+   document.getElementById('history-filter-form').addEventListener('submit', async function(e) {
     e.preventDefault();
     
     const formData = new FormData(this);
     const params = new URLSearchParams(formData);
     
-    // Show loading state
     const filterBtn = document.querySelector('#history-filter-form button[type="submit"]');
     const originalBtnText = filterBtn.innerHTML;
     filterBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i> Filtering';
     filterBtn.disabled = true;
     
-    // Reload the page with new filters
-    window.location.href = 'appointment_history.php?' + params.toString();
+    // Show loading spinner and disable table
+    document.getElementById('appointments-table').style.opacity = '0.5';
+    document.getElementById('loading-spinner').style.display = 'block';
+    
+    try {
+        const response = await fetch(`appointment_history.php?${params.toString()}&ajax=1`);
+        if (!response.ok) throw new Error('Network response was not ok');
+        
+        // Get just the table body content from response
+        const html = await response.text();
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(html, 'text/html');
+        
+        // Update table body
+        const newBody = doc.getElementById('appointments-body');
+        if (newBody) {
+            document.getElementById('appointments-body').innerHTML = newBody.innerHTML;
+        }
+        
+        // Update stats
+        const newStats = doc.getElementById('stats-container');
+        if (newStats) {
+            document.getElementById('stats-container').innerHTML = newStats.innerHTML;
+        }
+        
+        // Update URL without reloading
+        window.history.pushState({}, '', `appointment_history.php?${params.toString()}`);
+        
+    } catch (error) {
+        console.error('Error:', error);
+        alert('Failed to load filtered results. Please try again.');
+    } finally {
+        // Restore UI
+        document.getElementById('appointments-table').style.opacity = '1';
+        document.getElementById('loading-spinner').style.display = 'none';
+        filterBtn.innerHTML = originalBtnText;
+        filterBtn.disabled = false;
+    }
 });
 
-// Reset filters
-document.getElementById('reset-filters').addEventListener('click', function() {
-    window.location.href = 'appointment_history.php';
+    // Reset filters
+    document.getElementById('reset-filters').addEventListener('click', function() {
+        document.getElementById('status').value = 'all';
+        document.getElementById('date_from').value = '';
+        document.getElementById('date_to').value = '';
+        document.getElementById('history-filter-form').dispatchEvent(new Event('submit'));
+    });
+
+    // Handle back/forward navigation
+    window.addEventListener('popstate', function() {
+        location.reload();
+    });
 });
 </script>
 </body>

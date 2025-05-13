@@ -6,7 +6,6 @@ if (session_status() === PHP_SESSION_NONE) {
 $pageTitle = "Manage Bookings";
 include '../db_conn.php';
 
-// Verify the user is logged in
 if (!isset($_SESSION['user_id'])) {
     header("Location: ../login.php");
     exit();
@@ -14,13 +13,12 @@ if (!isset($_SESSION['user_id'])) {
 
 $employee_id = $_SESSION['user_id'];
 
-// Function to get employee name
 function getEmployeeName($conn, $employee_id) {
     if (empty($employee_id)) {
         return 'Not assigned';
     }
     
-    $name = 'Not assigned'; // Initialize with default value
+    $name = 'Not assigned';
     
     try {
         $stmt = $conn->prepare("SELECT full_name FROM employees WHERE id = ?");
@@ -37,15 +35,13 @@ function getEmployeeName($conn, $employee_id) {
         $stmt->fetch();
         $stmt->close();
         
-        return $name ?: 'Not assigned'; // Return 'Not assigned' if $name is empty
+        return $name ?: 'Not assigned'; 
     } catch (Exception $e) {
-        // Log error if needed
         error_log("Error getting employee name: " . $e->getMessage());
         return 'Not assigned';
     }
 }
 
-// Fetch only pending bookings
 $query = "SELECT * FROM bookings 
           WHERE status = 'Pending' 
           ORDER BY appointment_date, appointment_time";
@@ -150,7 +146,6 @@ $result = $conn->query($query);
     endif; 
     ?>
 
-    <!-- Action Confirmation Modal -->
     <div class="modal fade" id="actionModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
         <div class="modal-dialog">
             <div class="modal-content">
@@ -180,14 +175,11 @@ $result = $conn->query($query);
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
     document.addEventListener('DOMContentLoaded', function() {
-        // Initialize action modal
         const actionModalEl = document.getElementById('actionModal');
         const actionModal = actionModalEl ? new bootstrap.Modal(actionModalEl) : null;
         
-        // Handle button clicks
         const confirmActionBtn = document.getElementById('confirmActionBtn');
-        
-        // Approve button handler
+
         document.querySelectorAll('.approve-btn').forEach(btn => {
             btn.addEventListener('click', function() {
                 if (!actionModal) return;
@@ -204,7 +196,6 @@ $result = $conn->query($query);
             });
         });
         
-        // Reject button handler
         document.querySelectorAll('.reject-btn').forEach(btn => {
             btn.addEventListener('click', function() {
                 if (!actionModal) return;

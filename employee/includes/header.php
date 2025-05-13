@@ -40,9 +40,11 @@ $rootPath = $isAdmin ? '../' : '';
                                 <i class="fas fa-chevron-down ms-2"></i>
                             </a>
                             <ul class="dropdown-menu dropdown-menu-end">
-                                <li><a class="dropdown-item" href="profile.php"><i class="fas fa-user-cog me-2"></i>Profile</a></li>
-                                <li><hr class="dropdown-divider"></li>
-                                <li><a class="dropdown-item" href="<?= $rootPath ?>logout.php"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                                <li>
+                                <a class="dropdown-item" href="actions/logout.php">
+                                    <i class="fas fa-sign-out-alt me-2"></i>Logout
+                                </a>
+                            </li>
                             </ul>
                         </li>
                     </ul>

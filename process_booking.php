@@ -35,7 +35,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         );
 
         if ($stmt->execute()) {
-            // ✅ Redirect with booking info in URL for modal
             header("Location: booking.php?status=success&service=" . urlencode($serviceName) . "&price=" . urlencode($servicePrice));
             exit();
         } else {

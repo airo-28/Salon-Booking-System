@@ -4,14 +4,9 @@
   <meta charset="UTF-8">
   <title>Admin Login | Gwen's Salon</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <!-- Bootstrap CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
-  <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Open+Sans&display=swap" rel="stylesheet">
 
-  <!-- Custom Style -->
   <style>
     body {
       background: linear-gradient(to right, #f5e9f2, #fdf6f9);
@@ -84,10 +79,8 @@
     </form>
   </div>
 
-  <!-- Bootstrap JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-  <!-- Error Modal -->
 <div class="modal fade" id="errorModal" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog">
     <div class="modal-content">
@@ -106,7 +99,6 @@
 </div>
 
 <script>
-// Show modal if there's an error
 document.addEventListener('DOMContentLoaded', function() {
   const urlParams = new URLSearchParams(window.location.search);
   const error = urlParams.get('error');
@@ -130,8 +122,6 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     
     modal.show();
-    
-    // Clear the error from URL after showing
     history.replaceState(null, null, window.location.pathname);
   }
 });

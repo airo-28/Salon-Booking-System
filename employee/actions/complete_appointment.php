@@ -14,38 +14,72 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $conn->begin_transaction();
         
         try {
-            // 1. Get service details
+            // Get service name and verify booking status
             $stmt = $conn->prepare("SELECT service_name FROM bookings WHERE id = ? AND status = 'Approved'");
             $stmt->bind_param("i", $booking_id);
             $stmt->execute();
             $stmt->bind_result($service_name);
-            if (!$stmt->fetch()) throw new Exception("Invalid booking");
+            
+            if (!$stmt->fetch()) {
+                throw new Exception("Invalid booking or booking not in 'Approved' status");
+            }
             $stmt->close();
             
-            // 2. Deduct products
-            $stmt = $conn->prepare("UPDATE products p
-                                  JOIN service_products sp ON p.id = sp.product_id
-                                  JOIN services s ON sp.service_id = s.id
-                                  SET p.stock = p.stock - sp.quantity_used
-                                  WHERE s.name = ? AND p.stock >= sp.quantity_used");
-            $stmt->bind_param("s", $service_name);
-            $stmt->execute();
-            $stmt->close();
+            // First check if all products have sufficient stock
+            $check_stmt = $conn->prepare("SELECT p.id, p.name, p.stock, sp.quantity_used, p.unit 
+                                         FROM products p
+                                         JOIN service_products sp ON p.id = sp.product_id
+                                         JOIN services s ON sp.service_id = s.id
+                                         WHERE s.name = ?");
+            $check_stmt->bind_param("s", $service_name);
+            $check_stmt->execute();
+            $result = $check_stmt->get_result();
             
-            // 3. Mark as completed
+            $insufficient = [];
+            while ($row = $result->fetch_assoc()) {
+                if ($row['stock'] < $row['quantity_used']) {
+                    $insufficient[] = "{$row['name']} (needs {$row['quantity_used']} {$row['unit']}, has {$row['stock']})";
+                }
+            }
+            $check_stmt->close();
+            
+            if (!empty($insufficient)) {
+                throw new Exception("Insufficient stock for: " . implode(', ', $insufficient));
+            }
+            
+            // Update product stocks
+            $update_stmt = $conn->prepare("UPDATE products p
+                             JOIN service_products sp ON p.id = sp.product_id
+                             JOIN services s ON sp.service_id = s.id
+                             JOIN bookings b ON b.service_name = s.name
+                             SET p.stock = p.stock - sp.quantity_used
+                             WHERE b.id = ?");
+            $update_stmt->bind_param("i", $booking_id);
+            $update_stmt->execute();
+            
+            if ($update_stmt->affected_rows === 0) {
+                throw new Exception("Failed to update product stocks");
+            }
+            $update_stmt->close();
+            
+            // Mark booking as completed
             $stmt = $conn->prepare("UPDATE bookings SET status = 'Completed', completed_at = NOW() WHERE id = ?");
             $stmt->bind_param("i", $booking_id);
             $stmt->execute();
+            
+            if ($stmt->affected_rows === 0) {
+                throw new Exception("Failed to update booking status");
+            }
             $stmt->close();
             
             $conn->commit();
             $_SESSION['alert_message'] = "Appointment completed successfully!";
         } catch (Exception $e) {
             $conn->rollback();
-            $_SESSION['error'] = "Error: " . $e->getMessage();
+            $_SESSION['alert_message'] = "Error: " . $e->getMessage();
         }
     } else {
-        $_SESSION['error'] = "Invalid booking ID";
+        $_SESSION['alert_message'] = "Invalid booking ID";
     }
     
     header("Location: ../index.php?redirect_to=view_appointments");

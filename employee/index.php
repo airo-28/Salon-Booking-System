@@ -2,22 +2,17 @@
 
 include 'auth_check.php';
 
-
-// Set variables based on logged-in employee
 $pageTitle = "Employee Dashboard";
 $employeeName = $_SESSION['full_name'];
 
-// Get employee-specific stats
 include '../db_conn.php';
 $employee_id = $_SESSION['user_id'];
 
-// Get count of today's appointments for this employee
 $stmt = $conn->prepare("SELECT COUNT(*) FROM bookings WHERE employee_id = ? AND appointment_date = CURDATE()");
 $stmt->bind_param("i", $employee_id);
 $stmt->execute();
 $appointments = $stmt->get_result()->fetch_row()[0];
 
-// Get count of pending approvals for this employee
 $stmt = $conn->prepare("SELECT COUNT(*) FROM bookings WHERE employee_id = ? AND status = 'Pending'");
 $stmt->bind_param("i", $employee_id);
 $stmt->execute();
@@ -42,8 +37,6 @@ $conn->close();
 <?php include 'includes/sidebar.php'; ?>
 
 <div class="admin-content">
-
-    <!-- Sections (each in its own file) -->
     <div id="dashboard-overview" class="content-section active">
         <?php include 'dashboard_overview.php'; ?>
     </div>

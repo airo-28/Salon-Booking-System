@@ -13,12 +13,16 @@ if (!isset($_SESSION['user_id'])) {
 
 $employee_id = $_SESSION['user_id'];
 
-// Get filter parameters
-$status_filter = isset($_GET['status']) ? $_GET['status'] : 'all';
-$date_from = isset($_GET['date_from']) ? $_GET['date_from'] : '';
-$date_to = isset($_GET['date_to']) ? $_GET['date_to'] : '';
+// Check if this is an AJAX request
+$is_ajax = isset($_SERVER['HTTP_X_REQUESTED_WITH']) && 
+           strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) == 'xmlhttprequest';
 
-// Build base query
+// Get filter values
+$status_filter = isset($_REQUEST['status']) ? $_REQUEST['status'] : 'all';
+$date_from = isset($_REQUEST['date_from']) ? $_REQUEST['date_from'] : '';
+$date_to = isset($_REQUEST['date_to']) ? $_REQUEST['date_to'] : '';
+
+// Build the query with filters
 $query = "SELECT b.*, e.full_name as employee_name, 
                  s.price as service_price, s.duration as service_duration
           FROM bookings b
@@ -26,7 +30,6 @@ $query = "SELECT b.*, e.full_name as employee_name,
           LEFT JOIN services s ON b.service_name = s.name
           WHERE b.employee_id = $employee_id";
 
-// Add filters
 if ($status_filter != 'all') {
     $query .= " AND b.status = '" . $conn->real_escape_string($status_filter) . "'";
 }
@@ -39,40 +42,48 @@ if (!empty($date_to)) {
     $query .= " AND b.appointment_date <= '" . $conn->real_escape_string($date_to) . "'";
 }
 
-// Complete query
 $query .= " ORDER BY b.appointment_date DESC, b.appointment_time DESC";
 $result = $conn->query($query);
 
-// Get appointment statistics
+// Get statistics
 $stats_query = "SELECT 
     COUNT(*) as total,
     SUM(CASE WHEN status = 'Completed' THEN 1 ELSE 0 END) as completed,
     SUM(CASE WHEN status = 'Cancelled' THEN 1 ELSE 0 END) as cancelled,
-    SUM(CASE WHEN status = 'Approved' THEN 1 ELSE 0 END) as upcoming
+    SUM(CASE WHEN status = 'Approved' THEN 1 ELSE 0 END) as upcoming,
+    SUM(CASE WHEN status = 'Pending' THEN 1 ELSE 0 END) as pending
     FROM bookings WHERE employee_id = $employee_id";
+
+if ($status_filter != 'all') {
+    $stats_query .= " AND status = '" . $conn->real_escape_string($status_filter) . "'";
+}
+
+if (!empty($date_from)) {
+    $stats_query .= " AND appointment_date >= '" . $conn->real_escape_string($date_from) . "'";
+}
+
+if (!empty($date_to)) {
+    $stats_query .= " AND appointment_date <= '" . $conn->real_escape_string($date_to) . "'";
+}
+
 $stats = $conn->query($stats_query)->fetch_assoc();
-?>
 
-<div class="appointment-history-content">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1 class="mb-0"><i class="fas fa-history me-2"></i>Appointment History</h1>
-        <button onclick="loadSection('view-appointments')" class="btn btn-primary btn-sm">
-            <i class="fas fa-calendar-alt me-1"></i> View Current
-        </button>
-    </div>
-
-    <!-- Statistics Cards -->
+// If this is an AJAX request, return only the content
+if ($is_ajax) {
+    ob_start();
+    ?>
     <div class="row g-3 mb-4" id="stats-container">
+        <!-- Stats cards same as before -->
         <div class="col-xl-3 col-md-6">
-            <div class="card border-0 shadow-sm h-100 stat-card">
+            <div class="card border-0 shadow-sm h-100">
                 <div class="card-body text-center py-3">
                     <h3 class="text-primary mb-1"><?= $stats['total'] ?></h3>
-                    <p class="text-muted mb-0 small">Total</p>
+                    <p class="text-muted mb-0 small">Total Appointments</p>
                 </div>
             </div>
         </div>
         <div class="col-xl-3 col-md-6">
-            <div class="card border-0 shadow-sm h-100 stat-card">
+            <div class="card border-0 shadow-sm h-100">
                 <div class="card-body text-center py-3">
                     <h3 class="text-success mb-1"><?= $stats['completed'] ?></h3>
                     <p class="text-muted mb-0 small">Completed</p>
@@ -80,7 +91,7 @@ $stats = $conn->query($stats_query)->fetch_assoc();
             </div>
         </div>
         <div class="col-xl-3 col-md-6">
-            <div class="card border-0 shadow-sm h-100 stat-card">
+            <div class="card border-0 shadow-sm h-100">
                 <div class="card-body text-center py-3">
                     <h3 class="text-warning mb-1"><?= $stats['upcoming'] ?></h3>
                     <p class="text-muted mb-0 small">Upcoming</p>
@@ -88,7 +99,7 @@ $stats = $conn->query($stats_query)->fetch_assoc();
             </div>
         </div>
         <div class="col-xl-3 col-md-6">
-            <div class="card border-0 shadow-sm h-100 stat-card">
+            <div class="card border-0 shadow-sm h-100">
                 <div class="card-body text-center py-3">
                     <h3 class="text-danger mb-1"><?= $stats['cancelled'] ?></h3>
                     <p class="text-muted mb-0 small">Cancelled</p>
@@ -97,33 +108,107 @@ $stats = $conn->query($stats_query)->fetch_assoc();
         </div>
     </div>
 
-    <!-- Filter Section -->
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Date & Time</th>
+                            <th>Client</th>
+                            <th>Service</th>
+                            <th>Duration</th>
+                            <th>Price</th>
+                            <th>Status</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php if ($result->num_rows > 0): ?>
+                            <?php while ($row = $result->fetch_assoc()): ?>
+                                <tr class="<?= $row['status'] == 'Completed' ? 'table-success' : 
+                                            ($row['status'] == 'Cancelled' ? 'table-danger' : 
+                                            ($row['status'] == 'Approved' ? 'table-info' : '')) ?>">
+                                    <td>
+                                        <?= date('M j, Y', strtotime($row['appointment_date'])) ?><br>
+                                        <small><?= date('g:i A', strtotime($row['appointment_time'])) ?></small>
+                                    </td>
+                                    <td>
+                                        <?= htmlspecialchars($row['customer_name']) ?><br>
+                                        <small><?= htmlspecialchars($row['customer_phone']) ?></small>
+                                    </td>
+                                    <td><?= htmlspecialchars($row['service_name']) ?></td>
+                                    <td><?= $row['service_duration'] ?? 'N/A' ?> mins</td>
+                                    <td>₱<?= number_format($row['service_price'] ?? 0, 2) ?></td>
+                                    <td>
+                                        <span class="badge bg-<?= 
+                                            $row['status'] == 'Completed' ? 'success' : 
+                                            ($row['status'] == 'Cancelled' ? 'danger' : 
+                                            ($row['status'] == 'Approved' ? 'primary' : 'warning')) ?>">
+                                            <?= $row['status'] ?>
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <?php if ($row['status'] == 'Completed'): ?>
+                                            <small><?= date('M j, Y h:i A', strtotime($row['completed_at'])) ?></small>
+                                        <?php elseif ($row['status'] == 'Cancelled'): ?>
+                                            <small><?= htmlspecialchars($row['cancellation_reason'] ?? 'No reason') ?></small>
+                                        <?php endif; ?>
+                                    </td>
+                                </tr>
+                            <?php endwhile; ?>
+                        <?php else: ?>
+                            <tr>
+                                <td colspan="7" class="text-center py-4">
+                                    <i class="fas fa-calendar-times fa-2x text-muted mb-3"></i>
+                                    <h5>No appointments found</h5>
+                                    <p class="text-muted">Try adjusting your filters</p>
+                                </td>
+                            </tr>
+                        <?php endif; ?>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <?php
+    echo ob_get_clean();
+    exit();
+}
+?>
+
+<div class="appointment-history-container">
+    <h1 class="mb-4"><i class="fas fa-history me-2"></i>Appointment History</h1>
+
+    <?php include 'includes/alerts.php'; ?>
+
+    <!-- Filter Form -->
     <div class="card border-0 shadow-sm mb-4">
-        <div class="card-body py-3">
-            <form id="history-filter-form" class="row g-3 align-items-center">
-                <div class="col-lg-3 col-md-6">
-                    <label for="status" class="form-label mb-1 small">Status</label>
-                    <select class="form-select form-select-sm" id="status" name="status">
-                        <option value="all" <?= $status_filter == 'all' ? 'selected' : '' ?>>All</option>
+        <div class="card-body">
+            <form id="appointment-filter-form" class="row g-3">
+                <div class="col-md-3">
+                    <label for="status-filter" class="form-label">Status</label>
+                    <select class="form-select" id="status-filter" name="status">
+                        <option value="all" <?= $status_filter == 'all' ? 'selected' : '' ?>>All Statuses</option>
                         <option value="Completed" <?= $status_filter == 'Completed' ? 'selected' : '' ?>>Completed</option>
                         <option value="Cancelled" <?= $status_filter == 'Cancelled' ? 'selected' : '' ?>>Cancelled</option>
                         <option value="Approved" <?= $status_filter == 'Approved' ? 'selected' : '' ?>>Upcoming</option>
                         <option value="Pending" <?= $status_filter == 'Pending' ? 'selected' : '' ?>>Pending</option>
                     </select>
                 </div>
-                <div class="col-lg-3 col-md-6">
-                    <label for="date_from" class="form-label mb-1 small">From Date</label>
-                    <input type="date" class="form-control form-control-sm" id="date_from" name="date_from" value="<?= $date_from ?>">
+                <div class="col-md-3">
+                    <label for="date-from" class="form-label">From Date</label>
+                    <input type="date" class="form-control" id="date-from" name="date_from" value="<?= $date_from ?>">
                 </div>
-                <div class="col-lg-3 col-md-6">
-                    <label for="date_to" class="form-label mb-1 small">To Date</label>
-                    <input type="date" class="form-control form-control-sm" id="date_to" name="date_to" value="<?= $date_to ?>">
+                <div class="col-md-3">
+                    <label for="date-to" class="form-label">To Date</label>
+                    <input type="date" class="form-control" id="date-to" name="date_to" value="<?= $date_to ?>">
                 </div>
-                <div class="col-lg-3 col-md-6 d-flex align-items-end">
-                    <button type="submit" class="btn btn-primary btn-sm me-2">
+                <div class="col-md-3 d-flex align-items-end">
+                    <button type="submit" class="btn btn-primary me-2">
                         <i class="fas fa-filter me-1"></i> Filter
                     </button>
-                    <button type="button" id="reset-filters" class="btn btn-outline-secondary btn-sm">
+                    <button type="button" id="reset-filters" class="btn btn-outline-secondary">
                         <i class="fas fa-sync-alt"></i>
                     </button>
                 </div>
@@ -131,166 +216,84 @@ $stats = $conn->query($stats_query)->fetch_assoc();
         </div>
     </div>
 
-    <!-- Appointment Table -->
-    <div class="card border-0 shadow-sm">
-        <div class="card-body p-0">
-            <div class="table-responsive">
-                <table class="table table-hover mb-0">
-                    <thead class="table-light">
-                        <tr>
-                            <th class="py-2">Date & Time</th>
-                            <th class="py-2">Client</th>
-                            <th class="py-2">Service</th>
-                            <th class="py-2">Duration</th>
-                            <th class="py-2">Price</th>
-                            <th class="py-2">Status</th>
-                            <th class="py-2">Details</th>
-                        </tr>
-                    </thead>
-                    <tbody id="appointments-body">
-                        <?php while ($row = $result->fetch_assoc()): ?>
-                        <tr class="<?= $row['status'] == 'Completed' ? 'table-success' : 
-                                    ($row['status'] == 'Cancelled' ? 'table-danger' : 
-                                    ($row['status'] == 'Approved' && strtotime($row['appointment_date']) >= strtotime('today') ? 'table-info' : '')) ?>">
-                            <td class="py-2">
-                                <?= date('M j, Y', strtotime($row['appointment_date'])) ?><br>
-                                <small class="text-muted"><?= date('g:i A', strtotime($row['appointment_time'])) ?></small>
-                            </td>
-                            <td class="py-2">
-                                <?= htmlspecialchars($row['customer_name']) ?><br>
-                                <small class="text-muted"><?= htmlspecialchars($row['customer_phone']) ?></small>
-                            </td>
-                            <td class="py-2"><?= htmlspecialchars($row['service_name']) ?></td>
-                            <td class="py-2"><?= $row['service_duration'] ?? 'N/A' ?> mins</td>
-                            <td class="py-2">₱<?= number_format($row['service_price'] ?? 0, 2) ?></td>
-                            <td class="py-2">
-                                <span class="badge rounded-pill py-1 px-2 bg-<?= 
-                                    $row['status'] == 'Completed' ? 'success' : 
-                                    ($row['status'] == 'Cancelled' ? 'danger' : 
-                                    ($row['status'] == 'Approved' ? 'primary' : 'warning')) ?>">
-                                    <?= $row['status'] ?>
-                                </span>
-                            </td>
-                            <td class="py-2">
-                                <?php if ($row['status'] == 'Completed'): ?>
-                                    <small class="text-muted"><?= date('M j, Y h:i A', strtotime($row['completed_at'])) ?></small>
-                                <?php elseif ($row['status'] == 'Cancelled'): ?>
-                                    <small class="text-muted">
-                                        <?= !empty($row['cancellation_reason']) ? htmlspecialchars($row['cancellation_reason']) : 'No reason' ?>
-                                    </small>
-                                <?php elseif (strtotime($row['appointment_date']) < strtotime('today')): ?>
-                                    <small class="text-muted">Expired</small>
-                                <?php else: ?>
-                                    <small class="text-muted">Pending</small>
-                                <?php endif; ?>
-                            </td>
-                        </tr>
-                        <?php endwhile; ?>
-                        <?php if ($result->num_rows == 0): ?>
-                        <tr>
-                            <td colspan="7" class="text-center py-4">
-                                <i class="fas fa-calendar-times fa-2x text-muted mb-3"></i>
-                                <h5>No appointments found</h5>
-                                <p class="text-muted">Try adjusting your filters</p>
-                            </td>
-                        </tr>
-                        <?php endif; ?>
-                    </tbody>
-                </table>
-            </div>
-        </div>
+    <!-- Results Container -->
+    <div id="appointment-results">
+        <!-- Content will be loaded here via AJAX -->
+        <?php include 'appointment_history_content.php'; ?>
     </div>
 </div>
 
 <script>
-// Initialize date pickers
-flatpickr("#date_from", {
-    dateFormat: "Y-m-d",
-    maxDate: document.getElementById('date_to').value || null
-});
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize date pickers
+    flatpickr("#date-from", {
+        dateFormat: "Y-m-d",
+        maxDate: document.getElementById('date-to').value || null,
+        onChange: function(selectedDates, dateStr) {
+            document.getElementById('date-to')._flatpickr.set('minDate', dateStr);
+        }
+    });
 
-flatpickr("#date_to", {
-    dateFormat: "Y-m-d",
-    minDate: document.getElementById('date_from').value || null
-});
+    flatpickr("#date-to", {
+        dateFormat: "Y-m-d",
+        minDate: document.getElementById('date-from').value || null,
+        onChange: function(selectedDates, dateStr) {
+            document.getElementById('date-from')._flatpickr.set('maxDate', dateStr);
+        }
+    });
 
-// Update date constraints when one changes
-document.getElementById('date_from').addEventListener('change', function() {
-    document.getElementById('date_to')._flatpickr.set('minDate', this.value);
-});
-
-document.getElementById('date_to').addEventListener('change', function() {
-    document.getElementById('date_from')._flatpickr.set('maxDate', this.value);
-});
-
-// AJAX form submission
-document.getElementById('history-filter-form').addEventListener('submit', function(e) {
-    e.preventDefault();
-    
-    const formData = new FormData(this);
-    const params = new URLSearchParams(formData);
-    
-    // Show loading state
-    const filterBtn = document.querySelector('#history-filter-form button[type="submit"]');
-    const originalBtnText = filterBtn.innerHTML;
-    filterBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i> Filtering';
-    filterBtn.disabled = true;
-    
-    fetch('appointment_history.php?' + params.toString())
-        .then(response => response.text())
-        .then(html => {
-            // Parse the response
-            const parser = new DOMParser();
-            const doc = parser.parseFromString(html, 'text/html');
-            
-            // Update the content
-            const newContent = doc.querySelector('.appointment-history-content');
-            if (newContent) {
-                document.querySelector('.appointment-history-content').innerHTML = newContent.innerHTML;
+    // Handle form submission with AJAX
+    document.getElementById('appointment-filter-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const formData = new FormData(this);
+        const filterBtn = this.querySelector('button[type="submit"]');
+        const originalBtnText = filterBtn.innerHTML;
+        
+        // Show loading state
+        filterBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i> Filtering';
+        filterBtn.disabled = true;
+        
+        // Make AJAX request
+        const xhr = new XMLHttpRequest();
+        xhr.open('POST', 'appointment_history.php', true);
+        xhr.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
+        xhr.onload = function() {
+            if (this.status === 200) {
+                document.getElementById('appointment-results').innerHTML = this.responseText;
                 
-                // Reinitialize any necessary scripts
-                initDatePickers();
-                initFilterForm();
+                // Update URL without reloading
+                const params = new URLSearchParams(formData);
+                history.pushState(null, '', 'index.php?page=appointment-history&' + params.toString());
+            } else {
+                alert('Error applying filters');
             }
-        })
-        .catch(error => console.error('Error:', error))
-        .finally(() => {
+            
             // Restore button state
             filterBtn.innerHTML = originalBtnText;
             filterBtn.disabled = false;
-        });
+        };
+        xhr.send(formData);
+    });
+
+    // Reset filters
+    document.getElementById('reset-filters').addEventListener('click', function() {
+        document.getElementById('status-filter').value = 'all';
+        document.getElementById('date-from').value = '';
+        document.getElementById('date-to').value = '';
+        document.getElementById('appointment-filter-form').dispatchEvent(new Event('submit'));
+    });
+
+    // Handle browser back/forward navigation
+    window.addEventListener('popstate', function() {
+        // Reload the filters from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        document.getElementById('status-filter').value = urlParams.get('status') || 'all';
+        document.getElementById('date-from').value = urlParams.get('date_from') || '';
+        document.getElementById('date-to').value = urlParams.get('date_to') || '';
+        
+        // Trigger filter update
+        document.getElementById('appointment-filter-form').dispatchEvent(new Event('submit'));
+    });
 });
-
-// Reset filters
-document.getElementById('reset-filters').addEventListener('click', function() {
-    document.getElementById('status').value = 'all';
-    document.getElementById('date_from').value = '';
-    document.getElementById('date_to').value = '';
-    document.getElementById('history-filter-form').dispatchEvent(new Event('submit'));
-});
-
-// Function to initialize date pickers
-function initDatePickers() {
-    flatpickr("#date_from", {
-        dateFormat: "Y-m-d",
-        maxDate: document.getElementById('date_to').value || null
-    });
-
-    flatpickr("#date_to", {
-        dateFormat: "Y-m-d",
-        minDate: document.getElementById('date_from').value || null
-    });
-}
-
-// Function to initialize filter form
-function initFilterForm() {
-    document.getElementById('history-filter-form').addEventListener('submit', function(e) {
-        e.preventDefault();
-        // The handler will be reattached when the content is replaced
-    });
-}
-
-// Initialize everything when loaded
-initDatePickers();
-initFilterForm();
 </script>

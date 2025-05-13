@@ -1,13 +1,12 @@
 <?php
 $pageTitle = "Customer Insights";
 include '../db_conn.php';
-// Verify employee is logged in
+
 if (!isset($_SESSION['user_id']) || !isset($_SESSION['is_employee'])) {
     header("Location: ../login.php");
     exit();
 }
 
-// Fetch all customers with their most recent stylist
 $query = "SELECT 
             b.customer_name, 
             b.customer_email,
@@ -74,7 +73,6 @@ $result = $conn->query($query);
     </div>
 </div>
 
-<!-- Modal -->
 <div class="modal fade" id="customerHistoryModal" tabindex="-1" aria-labelledby="historyModalLabel" aria-hidden="true">
   <div class="modal-dialog modal-lg modal-dialog-scrollable">
     <div class="modal-content">

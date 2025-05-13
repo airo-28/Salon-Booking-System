@@ -1,13 +1,11 @@
 <?php
 include '../db_conn.php';
 
-// Verify the user is logged in
 if (!isset($_SESSION['user_id'])) {
     header("Location: ../login.php");
     exit();
 }
 
-// Verify connection is active
 if (!$conn || !$conn->ping()) {
     die("Database connection error");
 }
@@ -15,12 +13,10 @@ if (!$conn || !$conn->ping()) {
 $employee_id = $_SESSION['user_id'];
 $today = date('Y-m-d');
 
-// Initialize variables
 $appointments = 0;
 $pending_approvals = 0;
 $inventory = 0;
 
-// Fetch today's appointments
 $stmt = $conn->prepare("SELECT COUNT(*) as count FROM bookings WHERE employee_id = ? AND DATE(appointment_date) = ?");
 $stmt->bind_param("is", $employee_id, $today);
 $stmt->execute();
@@ -30,7 +26,6 @@ if ($result) {
 }
 $stmt->close();
 
-// Fetch pending approvals
 $stmt = $conn->prepare("SELECT COUNT(*) as count FROM bookings WHERE employee_id = ? AND status = 'Pending'");
 $stmt->bind_param("i", $employee_id);
 $stmt->execute();
@@ -40,7 +35,6 @@ if ($result) {
 }
 $stmt->close();
 
-// Fetch low inventory count
 $result = $conn->query("SELECT COUNT(*) as count FROM products WHERE stock <= reorder_level");
 if ($result) {
     $inventory = $result->fetch_assoc()['count'];

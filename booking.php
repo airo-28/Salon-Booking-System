@@ -5,7 +5,6 @@ ini_set('display_errors', 1);
 $pageTitle = "Booking";
 $headerPath = __DIR__ . '/assets/partials/header.php';
 
-// Get selected service details
 $serviceName = htmlspecialchars($_GET['service'] ?? 'Selected Service');
 $servicePrice = htmlspecialchars($_GET['price'] ?? '₱0.00');
 
@@ -33,9 +32,6 @@ if (file_exists($headerPath)) {
         rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
-
-
-
     <style>
         :root {
             --primary: #4A148C;
@@ -44,7 +40,6 @@ if (file_exists($headerPath)) {
             --gold: #FFD700;
         }
 
-        /* Add this under your existing :root variables */
         .navbar {
             background: rgba(255, 255, 255, 0.98) !important;
             backdrop-filter: blur(10px);
@@ -96,7 +91,6 @@ if (file_exists($headerPath)) {
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
         }
 
-        /* Mobile Menu */
         @media (max-width: 991px) {
             .navbar-collapse {
                 background: rgba(255, 255, 255, 0.98);
@@ -214,7 +208,6 @@ if (file_exists($headerPath)) {
 
 <body>
     <main>
-        <!-- Booking Hero Section -->
         <section class="booking-hero">
             <div class="container text-center" data-aos="fade-up">
                 <h1 class="elegant-heading display-3 mb-3">Reserve Your<br><span class="highlight">Beauty
@@ -223,7 +216,6 @@ if (file_exists($headerPath)) {
             </div>
         </section>
 
-        <!-- Booking Form -->
         <section class="py-5">
             <div class="container">
                 <div class="row justify-content-center">
@@ -332,19 +324,16 @@ if (file_exists($headerPath)) {
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
     <script>
-        // Initialize AOS
         AOS.init({
             duration: 800,
             once: true,
             easing: 'ease-out-quad'
         });
-
-        // Set minimum date to today
+        
         const dateField = document.getElementById('date');
         const today = new Date().toISOString().split('T')[0];
         dateField.min = today;
 
-        // Header Scroll Effect
         window.addEventListener('scroll', function () {
             const navbar = document.querySelector('.navbar');
             if (window.scrollY > 50) {
