@@ -234,6 +234,15 @@ $conn->close();
             box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
         }
 
+        .modal-service-card {
+            border: 2px solid var(--gold);
+            border-radius: 15px;
+            padding: 1rem;
+            position: relative;
+            transition: all 0.3s;
+            margin-bottom: 1.5rem;
+        }
+
         .modal-service-card img {
             width: 100%;
             height: 250px;
