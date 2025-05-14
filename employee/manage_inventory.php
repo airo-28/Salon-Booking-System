@@ -415,17 +415,7 @@ if ($is_ajax) {
                         </div>
                     </div>
                     <div class="row">
-                        <div class="col-md-6 mb-3">
-                            <label for="editProductUnit" class="form-label">Unit</label>
-                            <select class="form-select" id="editProductUnit" name="unit">
-                                <option value="bottles">Bottles</option>
-                                <option value="tubes">Tubes</option>
-                                <option value="packs">Packs</option>
-                                <option value="units">Units</option>
-                                <option value="kits">Kits</option>
-                            </select>
-                        </div>
-                        <div class="col-md-6 mb-3">
+                        <div class="col-md-6 mb-6">
                             <label for="editProductSupplier" class="form-label">Supplier</label>
                             <select class="form-select" id="editProductSupplier" name="supplier_id">
                                 <option value="">Select Supplier</option>

@@ -145,8 +145,8 @@ $conn->close();
                         <label for="role" class="form-label">Role</label>
                         <select class="form-select" id="role" name="role" required>
                             <option value="Hair Stylist">Hair Stylist</option>
-                            <option value="Massage Therapist">Massage Therapist</option>
-                            <option value="Esthetician">Esthetician</option>
+                            <option value="Masseuse">Masseuse</option>
+                            <option value="Nail Technician">Nail Technician</option>
                         </select>
                     </div>
                     <div class="mb-3">
@@ -189,8 +189,8 @@ $conn->close();
                         <label for="edit_role" class="form-label">Role</label>
                         <select class="form-select" id="edit_role" name="role" required>
                             <option value="Hair Stylist">Hair Stylist</option>
-                            <option value="Massage Therapist">Massage Therapist</option>
-                            <option value="Esthetician">Esthetician</option>                    
+                            <option value="Nail Technician">Nail Technician</option>
+                            <option value="Masseuse">Masseuse</option>                    
                         </select>
                     </div>
                     <div class="mb-3">

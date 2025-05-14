@@ -135,11 +135,11 @@ document.addEventListener('DOMContentLoaded', function() {
         
         // Set form action based on button
         if (action === 'complete') {
-            form.action = 'complete_appointment.php';
+            form.action = 'actions/complete_appointment.php';
             document.getElementById('actionType').textContent = 'complete';
             document.getElementById('confirmActionBtn').className = 'btn btn-success';
         } else {
-            form.action = 'cancel_appointment.php';
+            form.action = 'actions/cancel_appointment.php';
             document.getElementById('actionType').textContent = 'cancel';
             document.getElementById('confirmActionBtn').className = 'btn btn-danger';
         }

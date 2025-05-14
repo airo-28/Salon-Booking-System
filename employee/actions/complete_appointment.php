@@ -36,7 +36,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $result = $check_stmt->get_result();
             
             $insufficient = [];
+            $productsExist = false; // 1. Initialize products exist flag
+            
             while ($row = $result->fetch_assoc()) {
+                $productsExist = true; // 2. Mark that products exist
                 if ($row['stock'] < $row['quantity_used']) {
                     $insufficient[] = "{$row['name']} (needs {$row['quantity_used']} {$row['unit']}, has {$row['stock']})";
                 }
@@ -47,20 +50,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 throw new Exception("Insufficient stock for: " . implode(', ', $insufficient));
             }
             
-            // Update product stocks
-            $update_stmt = $conn->prepare("UPDATE products p
-                             JOIN service_products sp ON p.id = sp.product_id
-                             JOIN services s ON sp.service_id = s.id
-                             JOIN bookings b ON b.service_name = s.name
-                             SET p.stock = p.stock - sp.quantity_used
-                             WHERE b.id = ?");
-            $update_stmt->bind_param("i", $booking_id);
-            $update_stmt->execute();
-            
-            if ($update_stmt->affected_rows === 0) {
-                throw new Exception("Failed to update product stocks");
+            // 3. Only update stocks if products exist for this service
+            if ($productsExist) {
+                // Update product stocks
+                $update_stmt = $conn->prepare("UPDATE products p
+                                 JOIN service_products sp ON p.id = sp.product_id
+                                 JOIN services s ON sp.service_id = s.id
+                                 JOIN bookings b ON b.service_name = s.name
+                                 SET p.stock = p.stock - sp.quantity_used
+                                 WHERE b.id = ?");
+                $update_stmt->bind_param("i", $booking_id);
+                $update_stmt->execute();
+                
+                if ($update_stmt->affected_rows === 0) {
+                    throw new Exception("Failed to update product stocks");
+                }
+                $update_stmt->close();
             }
-            $update_stmt->close();
             
             // Mark booking as completed
             $stmt = $conn->prepare("UPDATE bookings SET status = 'Completed', completed_at = NOW() WHERE id = ?");

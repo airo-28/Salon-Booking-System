@@ -223,7 +223,7 @@ if (file_exists($headerPath)) {
                         <div class="booking-card" data-aos="zoom-in">
                             <div class="text-center mb-5">
                                 <h3 class="elegant-heading mb-2"><?php echo $serviceName; ?></h3>
-                                <div class="price-display"><?php echo $servicePrice; ?></div>
+                                <div class="price-display">₱<?php echo $servicePrice; ?></div>
                             </div>
 
                             <form action="process_booking.php" method="POST">
@@ -300,7 +300,7 @@ if (file_exists($headerPath)) {
             <div class="modal-body">
                 <i class="bi bi-check-circle-fill text-success fs-1"></i>
                 <p class="mt-3">Thank you for booking <strong><?php echo htmlspecialchars($_GET['service'] ?? '') ?></strong>!</p>
-                <p>Total: <?php echo htmlspecialchars($_GET['price'] ?? '') ?></p>
+                <p>Total: ₱<?php echo htmlspecialchars($_GET['price'] ?? '') ?></p>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-success w-100" data-bs-dismiss="modal">OK</button>

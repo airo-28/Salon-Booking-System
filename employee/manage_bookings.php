@@ -91,7 +91,7 @@ $result = $conn->query($query);
                                 <tr>
                                     <td>
                                         <strong><?= htmlspecialchars($booking['service_name']) ?></strong><br>
-                                        <span class="text-muted"><?= htmlspecialchars($booking['service_price']) ?></span>
+                                        <span class="text-muted">₱<?= htmlspecialchars($booking['service_price']) ?></span>
                                     </td>
                                     <td><?= htmlspecialchars($booking['customer_name']) ?></td>
                                     <td>
