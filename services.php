@@ -17,7 +17,8 @@ if (file_exists($headerPath)) {
 include 'db_conn.php';
 
 // Fetch services by category
-function getServicesByCategory($conn, $category) {
+function getServicesByCategory($conn, $category)
+{
     $stmt = $conn->prepare("SELECT * FROM services WHERE category = ? ORDER BY name");
     $stmt->bind_param("s", $category);
     $stmt->execute();
@@ -43,10 +44,14 @@ $conn->close();
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo htmlspecialchars($pageTitle); ?> – Gwen's Salon</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Lato:wght@300;400;700&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Merriweather:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Merriweather:wght@400;700&family=Lato:wght@300;400;700&display=swap"
+        rel="stylesheet">
 
     <style>
         :root {
@@ -205,11 +210,10 @@ $conn->close();
 
         .price-badge {
             position: absolute;
-            top: 20px;
             right: 20px;
             background: var(--gold);
             color: var(--primary);
-            padding: 8px 20px;
+            padding: 4px 10px;
             border-radius: 30px;
             font-weight: 700;
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
@@ -230,13 +234,14 @@ $conn->close();
             box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
         }
 
-        .modal-service-card {
-            border: 2px solid var(--gold);
-            border-radius: 15px;
-            padding: 1rem;
-            position: relative;
-            transition: all 0.3s;
-            margin-bottom: 1.5rem;
+        .modal-service-card img {
+            width: 100%;
+            height: 250px;
+            /* Adjust height as needed */
+            object-fit: cover;
+            border-radius: 10px;
+            display: block;
+            margin-bottom: 1rem;
         }
 
         .modal-service-card:hover {
@@ -263,7 +268,7 @@ $conn->close();
             transform: translateZ(0);
             backface-visibility: hidden;
         }
-        
+
         .default-service-img {
             background-color: #f0f0f0;
             display: flex;
@@ -300,9 +305,8 @@ $conn->close();
                             <div class="service-card h-100">
                                 <div class="position-relative">
                                     <?php if (!empty($service['image'])): ?>
-                                        <img src="employee/uploads/services/<?= htmlspecialchars($service['image']) ?>" 
-                                             class="card-img-top"
-                                             alt="<?= htmlspecialchars($service['name']) ?>">
+                                        <img src="employee/uploads/services/<?= htmlspecialchars($service['image']) ?>"
+                                            class="card-img-top" alt="<?= htmlspecialchars($service['name']) ?>">
                                     <?php else: ?>
                                         <div class="card-img-top default-service-img" style="height: 400px;">
                                             <i class="fas fa-cut"></i>
@@ -343,9 +347,8 @@ $conn->close();
                             <div class="service-card h-100">
                                 <div class="position-relative">
                                     <?php if (!empty($service['image'])): ?>
-                                        <img src="employee/uploads/services/<?= htmlspecialchars($service['image']) ?>" 
-                                             class="card-img-top"
-                                             alt="<?= htmlspecialchars($service['name']) ?>">
+                                        <img src="employee/uploads/services/<?= htmlspecialchars($service['image']) ?>"
+                                            class="card-img-top" alt="<?= htmlspecialchars($service['name']) ?>">
                                     <?php else: ?>
                                         <div class="card-img-top default-service-img" style="height: 400px;">
                                             <i class="fas fa-spa"></i>
@@ -375,7 +378,8 @@ $conn->close();
         <section id="massageServices" class="py-5">
             <div class="container py-5">
                 <div class="text-center mb-5" data-aos="fade-down">
-                    <h2 class="elegant-heading display-5 mb-3">Massage &<span class="highlight">Body Care</span> Therapy</h2>
+                    <h2 class="elegant-heading display-5 mb-3">Massage &<span class="highlight">Body Care</span> Therapy
+                    </h2>
                     <p class="lead text-muted">Reveal your <span class="emphasize">natural radiance</span></p>
                 </div>
 
@@ -385,9 +389,8 @@ $conn->close();
                             <div class="service-card h-100">
                                 <div class="position-relative">
                                     <?php if (!empty($service['image'])): ?>
-                                        <img src="employee/uploads/services/<?= htmlspecialchars($service['image']) ?>" 
-                                             class="card-img-top"
-                                             alt="<?= htmlspecialchars($service['name']) ?>">
+                                        <img src="employee/uploads/services/<?= htmlspecialchars($service['image']) ?>"
+                                            class="card-img-top" alt="<?= htmlspecialchars($service['name']) ?>">
                                     <?php else: ?>
                                         <div class="card-img-top default-service-img" style="height: 400px;">
                                             <i class="fas fa-leaf"></i>
@@ -430,20 +433,23 @@ $conn->close();
                                         <div class="row g-3 align-items-center">
                                             <div class="col-md-4">
                                                 <?php if (!empty($service['image'])): ?>
-                                                    <img src="employee/uploads/services/<?= htmlspecialchars($service['image']) ?>" 
-                                                         class="img-fluid rounded"
-                                                         alt="<?= htmlspecialchars($service['name']) ?>">
+                                                    <img src="employee/uploads/services/<?= htmlspecialchars($service['image']) ?>"
+                                                        class="img-fluid rounded"
+                                                        alt="<?= htmlspecialchars($service['name']) ?>">
                                                 <?php else: ?>
-                                                    <div class="img-fluid rounded default-service-img" style="height: 150px; width: 100%;">
+                                                    <div class="img-fluid rounded default-service-img"
+                                                        style="height: 150px; width: 100%;">
                                                         <i class="fas fa-cut"></i>
                                                     </div>
                                                 <?php endif; ?>
                                             </div>
                                             <div class="col-md-8">
                                                 <h4 class="elegant-heading"><?= htmlspecialchars($service['name']) ?></h4>
-                                                <p class="text-muted mb-2"><?= htmlspecialchars($service['description']) ?></p>
+                                                <p class="text-muted mb-2"><?= htmlspecialchars($service['description']) ?>
+                                                </p>
                                                 <div class="d-flex justify-content-between align-items-center">
-                                                    <span class="price-badge">₱<?= number_format($service['price'], 2) ?></span>
+                                                    <span
+                                                        class="price-badge">₱<?= number_format($service['price'], 2) ?></span>
                                                     <a href="booking.php?service=<?= urlencode($service['name']) ?>&price=<?= urlencode($service['price']) ?>"
                                                         class="btn-premium btn-sm">
                                                         Book Now
@@ -475,20 +481,23 @@ $conn->close();
                                         <div class="row g-3 align-items-center">
                                             <div class="col-md-4">
                                                 <?php if (!empty($service['image'])): ?>
-                                                    <img src="employee/uploads/services/<?= htmlspecialchars($service['image']) ?>" 
-                                                         class="img-fluid rounded"
-                                                         alt="<?= htmlspecialchars($service['name']) ?>">
+                                                    <img src="employee/uploads/services/<?= htmlspecialchars($service['image']) ?>"
+                                                        class="img-fluid rounded"
+                                                        alt="<?= htmlspecialchars($service['name']) ?>">
                                                 <?php else: ?>
-                                                    <div class="img-fluid rounded default-service-img" style="height: 150px; width: 100%;">
+                                                    <div class="img-fluid rounded default-service-img"
+                                                        style="height: 150px; width: 100%;">
                                                         <i class="fas fa-spa"></i>
                                                     </div>
                                                 <?php endif; ?>
                                             </div>
                                             <div class="col-md-8">
                                                 <h4 class="elegant-heading"><?= htmlspecialchars($service['name']) ?></h4>
-                                                <p class="text-muted mb-2"><?= htmlspecialchars($service['description']) ?></p>
+                                                <p class="text-muted mb-2"><?= htmlspecialchars($service['description']) ?>
+                                                </p>
                                                 <div class="d-flex justify-content-between align-items-center">
-                                                    <span class="price-badge">₱<?= number_format($service['price'], 2) ?></span>
+                                                    <span
+                                                        class="price-badge">₱<?= number_format($service['price'], 2) ?></span>
                                                     <a href="booking.php?service=<?= urlencode($service['name']) ?>&price=<?= urlencode($service['price']) ?>"
                                                         class="btn-premium btn-sm">
                                                         Book Now
@@ -520,20 +529,23 @@ $conn->close();
                                         <div class="row g-3 align-items-center">
                                             <div class="col-md-4">
                                                 <?php if (!empty($service['image'])): ?>
-                                                    <img src="employee/uploads/services/<?= htmlspecialchars($service['image']) ?>" 
-                                                         class="img-fluid rounded"
-                                                         alt="<?= htmlspecialchars($service['name']) ?>">
+                                                    <img src="employee/uploads/services/<?= htmlspecialchars($service['image']) ?>"
+                                                        class="img-fluid rounded"
+                                                        alt="<?= htmlspecialchars($service['name']) ?>">
                                                 <?php else: ?>
-                                                    <div class="img-fluid rounded default-service-img" style="height: 150px; width: 100%;">
+                                                    <div class="img-fluid rounded default-service-img"
+                                                        style="height: 150px; width: 100%;">
                                                         <i class="fas fa-leaf"></i>
                                                     </div>
                                                 <?php endif; ?>
                                             </div>
                                             <div class="col-md-8">
                                                 <h4 class="elegant-heading"><?= htmlspecialchars($service['name']) ?></h4>
-                                                <p class="text-muted mb-2"><?= htmlspecialchars($service['description']) ?></p>
+                                                <p class="text-muted mb-2"><?= htmlspecialchars($service['description']) ?>
+                                                </p>
                                                 <div class="d-flex justify-content-between align-items-center">
-                                                    <span class="price-badge">₱<?= number_format($service['price'], 2) ?></span>
+                                                    <span
+                                                        class="price-badge">₱<?= number_format($service['price'], 2) ?></span>
                                                     <a href="booking.php?service=<?= urlencode($service['name']) ?>&price=<?= urlencode($service['price']) ?>"
                                                         class="btn-premium btn-sm">
                                                         Book Now
@@ -591,4 +603,5 @@ $conn->close();
         });
     </script>
 </body>
+
 </html>

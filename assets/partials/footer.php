@@ -23,7 +23,6 @@
         <li><a href="about.php" class="text-light text-decoration-none"><i class="fas fa-user me-1"></i>About</a></li>
         <li><a href="services.php" class="text-light text-decoration-none"><i class="fas fa-cut me-1"></i>Services</a></li>
         <li><a href="contact.php" class="text-light text-decoration-none"><i class="fas fa-envelope me-1"></i>Contact</a></li>
-        <li><a href="login.php" class="text-light text-decoration-none"><i class="fas fa-user-shield me-1"></i>Admin Login</a></li>
       </ul>
     </div>
 

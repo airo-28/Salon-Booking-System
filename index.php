@@ -368,9 +368,9 @@ include __DIR__ . '/assets/partials/header.php';
                 <div class="row g-4 row-eq-height">
                     <?php
                     $services = [
-                        ['img' => 'buhok.png', 'title' => 'Coiffure <span class="highlight">Excellence</span>', 'desc' => 'Precision cutting • Color mastery • Extension artistry'],
-                        ['img' => 'wax.png', 'title' => 'Silk<span class="highlight">Skin</span> Waxing', 'desc' => 'Expert techniques • Premium products • Lasting smoothness'],
-                        ['img' => 'skincare.png', 'title' => 'Derma<span class="highlight">Glow</span> Therapy', 'desc' => 'Refreshing facials • Personalized skincare • Nourishing treatments'],
+                        ['img' => 'hair.jpg', 'title' => 'Hair <span class="highlight">Services</span>', 'desc' => 'Precision cutting • Color mastery • Extension artistry'],
+                        ['img' => 'nail.jpg', 'title' => 'Nail<span class="highlight">Services</span> Waxing', 'desc' => 'Expert techniques • Premium products • Lasting smoothness'],
+                        ['img' => 'massage.jpg', 'title' => 'Massage and <span class="highlight">Body Care</span>d', 'desc' => 'Refreshing facials • Personalized skincare • Nourishing treatments'],
                     ];
                     foreach ($services as $i => $s) {
                         echo "<div class='col-md-4' data-aos='zoom-in' data-aos-delay='" . ($i * 200) . "'>
