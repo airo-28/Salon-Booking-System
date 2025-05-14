@@ -3,12 +3,8 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-
-
 $pageTitle = "Appointment History";
 include '../db_conn.php';
-
-
 
 // Check authentication and admin status
 if (!isset($_SESSION['user_id'])) {
@@ -16,10 +12,14 @@ if (!isset($_SESSION['user_id'])) {
     exit();
 }
 
-// Sanitize input parameters
-$status_filter = isset($_GET['status']) ? htmlspecialchars($_GET['status']) : 'all';
-$date_from = isset($_GET['date_from']) ? htmlspecialchars($_GET['date_from']) : '';
-$date_to = isset($_GET['date_to']) ? htmlspecialchars($_GET['date_to']) : '';
+// Check if this is an AJAX request
+$is_ajax = isset($_SERVER['HTTP_X_REQUESTED_WITH']) && 
+           strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) == 'xmlhttprequest';
+
+// Get filter parameters
+$status_filter = isset($_REQUEST['status']) ? $_REQUEST['status'] : 'all';
+$date_from = isset($_REQUEST['date_from']) ? $_REQUEST['date_from'] : '';
+$date_to = isset($_REQUEST['date_to']) ? $_REQUEST['date_to'] : '';
 
 // Main query with prepared statements
 $query = "SELECT b.*, e.full_name AS employee_name 
@@ -97,6 +97,14 @@ try {
         'upcoming' => 0,
         'pending' => 0
     ];
+}
+
+// If this is an AJAX request, return only the content
+if ($is_ajax) {
+    ob_start();
+    include 'appointment_history_content.php';
+    echo ob_get_clean();
+    exit();
 }
 ?>
 
@@ -178,39 +186,8 @@ try {
             <h1 class="mb-0"><i class="fas fa-history me-2"></i>Appointment History</h1>
         </div>
 
-        <div class="row g-3 mb-4" id="stats-container">
-            <div class="col-xl-3 col-md-6">
-                <div class="card border-0 shadow-sm h-100 stat-card">
-                    <div class="card-body text-center py-3">
-                        <h3 class="text-primary mb-1"><?= $stats['total'] ?></h3>
-                        <p class="text-muted mb-0 small">Total Appointments</p>
-                    </div>
-                </div>
-            </div>
-            <div class="col-xl-3 col-md-6">
-                <div class="card border-0 shadow-sm h-100 stat-card">
-                    <div class="card-body text-center py-3">
-                        <h3 class="text-success mb-1"><?= $stats['completed'] ?></h3>
-                        <p class="text-muted mb-0 small">Completed</p>
-                    </div>
-                </div>
-            </div>
-            <div class="col-xl-3 col-md-6">
-                <div class="card border-0 shadow-sm h-100 stat-card">
-                    <div class="card-body text-center py-3">
-                        <h3 class="text-info mb-1"><?= $stats['upcoming'] ?></h3>
-                        <p class="text-muted mb-0 small">Upcoming</p>
-                    </div>
-                </div>
-            </div>
-            <div class="col-xl-3 col-md-6">
-                <div class="card border-0 shadow-sm h-100 stat-card">
-                    <div class="card-body text-center py-3">
-                        <h3 class="text-danger mb-1"><?= $stats['cancelled'] ?></h3>
-                        <p class="text-muted mb-0 small">Cancelled</p>
-                    </div>
-                </div>
-            </div>
+        <div id="stats-container">
+            <?php include 'appointment_history_stats.php'; ?>
         </div>
 
         <div class="card border-0 shadow-sm mb-4">
@@ -248,72 +225,8 @@ try {
 
         <div class="card border-0 shadow-sm">
             <div class="card-body p-0">
-                <div class="table-responsive">
-                    <table class="table table-hover mb-0" id="appointments-table">
-                        <thead class="table-light">
-                            <tr>
-                                <th class="py-2">Date & Time</th>
-                                <th class="py-2">Client</th>
-                                <th class="py-2">Service</th>
-                                <th class="py-2">Price</th>
-                                <th class="py-2">Employee</th>
-                                <th class="py-2">Status</th>
-                                <th class="py-2">Details</th>
-                            </tr>
-                        </thead>
-                        <tbody id="appointments-body">
-                            <?php if ($result->num_rows > 0): ?>
-                                <?php while ($row = $result->fetch_assoc()): ?>
-                                <tr class="<?= $row['status'] == 'Completed' ? 'table-success' : 
-                                            ($row['status'] == 'Cancelled' ? 'table-danger' : 
-                                            ($row['status'] == 'Approved' && strtotime($row['appointment_date']) >= strtotime('today') ? 'table-info' : '')) ?>">
-                                    <td class="py-2">
-                                        <?= date('M j, Y', strtotime($row['appointment_date'])) ?><br>
-                                        <small class="text-muted"><?= date('g:i A', strtotime($row['appointment_time'])) ?></small>
-                                    </td>
-                                    <td class="py-2">
-                                        <?= htmlspecialchars($row['customer_name']) ?><br>
-                                        <small class="text-muted"><?= htmlspecialchars($row['customer_phone']) ?></small>
-                                    </td>
-                                    <td class="py-2"><?= htmlspecialchars($row['service_name']) ?></td>
-                                    <td class="py-2">
-                                        ₱<?= number_format((float)preg_replace('/[^\d.]/', '', $row['service_price']), 2) ?>
-                                    </td>
-                                    <td class="py-2"><?= $row['employee_name'] ?? 'Unassigned' ?></td>
-                                    <td class="py-2">
-                                        <span class="badge rounded-pill py-1 px-2 <?= 
-                                            $row['status'] == 'Completed' ? 'badge-completed' : 
-                                            ($row['status'] == 'Cancelled' ? 'badge-cancelled' : 
-                                            ($row['status'] == 'Approved' ? 'badge-upcoming' : 'badge-pending')) ?>">
-                                            <?= $row['status'] ?>
-                                        </span>
-                                    </td>
-                                    <td class="py-2">
-                                        <?php if ($row['status'] == 'Completed'): ?>
-                                            <small class="text-muted">Completed: <?= date('M j, Y h:i A', strtotime($row['completed_at'])) ?></small>
-                                        <?php elseif ($row['status'] == 'Cancelled'): ?>
-                                            <small class="text-muted">
-                                                <?= !empty($row['cancellation_reason']) ? htmlspecialchars($row['cancellation_reason']) : 'No reason' ?>
-                                            </small>
-                                        <?php elseif (strtotime($row['appointment_date']) < strtotime('today')): ?>
-                                            <small class="text-muted">Expired</small>
-                                        <?php else: ?>
-                                            <small class="text-muted">Pending</small>
-                                        <?php endif; ?>
-                                    </td>
-                                </tr>
-                                <?php endwhile; ?>
-                            <?php else: ?>
-                                <tr>
-                                    <td colspan="7" class="text-center py-4">
-                                        <i class="fas fa-calendar-times fa-2x text-muted mb-3"></i>
-                                        <h5>No appointments found</h5>
-                                        <p class="text-muted">Try adjusting your filters</p>
-                                    </td>
-                                </tr>
-                            <?php endif; ?>
-                        </tbody>
-                    </table>
+                <div id="appointments-container">
+                    <?php include 'appointment_history_content.php'; ?>
                 </div>
             </div>
         </div>
@@ -346,56 +259,51 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     // Filter form submission with AJAX
-   document.getElementById('history-filter-form').addEventListener('submit', async function(e) {
-    e.preventDefault();
-    
-    const formData = new FormData(this);
-    const params = new URLSearchParams(formData);
-    
-    const filterBtn = document.querySelector('#history-filter-form button[type="submit"]');
-    const originalBtnText = filterBtn.innerHTML;
-    filterBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i> Filtering';
-    filterBtn.disabled = true;
-    
-    // Show loading spinner and disable table
-    document.getElementById('appointments-table').style.opacity = '0.5';
-    document.getElementById('loading-spinner').style.display = 'block';
-    
-    try {
-        const response = await fetch(`appointment_history.php?${params.toString()}&ajax=1`);
-        if (!response.ok) throw new Error('Network response was not ok');
+    document.getElementById('history-filter-form').addEventListener('submit', function(e) {
+        e.preventDefault();
         
-        // Get just the table body content from response
-        const html = await response.text();
-        const parser = new DOMParser();
-        const doc = parser.parseFromString(html, 'text/html');
+        const formData = new FormData(this);
+        const params = new URLSearchParams(formData);
         
-        // Update table body
-        const newBody = doc.getElementById('appointments-body');
-        if (newBody) {
-            document.getElementById('appointments-body').innerHTML = newBody.innerHTML;
-        }
+        const filterBtn = document.querySelector('#history-filter-form button[type="submit"]');
+        const originalBtnText = filterBtn.innerHTML;
+        filterBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i> Filtering';
+        filterBtn.disabled = true;
         
-        // Update stats
-        const newStats = doc.getElementById('stats-container');
-        if (newStats) {
-            document.getElementById('stats-container').innerHTML = newStats.innerHTML;
-        }
+        // Show loading spinner
+        document.getElementById('loading-spinner').style.display = 'block';
         
-        // Update URL without reloading
-        window.history.pushState({}, '', `appointment_history.php?${params.toString()}`);
-        
-    } catch (error) {
-        console.error('Error:', error);
-        alert('Failed to load filtered results. Please try again.');
-    } finally {
-        // Restore UI
-        document.getElementById('appointments-table').style.opacity = '1';
-        document.getElementById('loading-spinner').style.display = 'none';
-        filterBtn.innerHTML = originalBtnText;
-        filterBtn.disabled = false;
-    }
-});
+        fetch(`appointment_history.php?${params.toString()}&ajax=1`)
+            .then(response => response.text())
+            .then(html => {
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(html, 'text/html');
+                
+                // Update appointments table
+                const newAppointments = doc.querySelector('#appointments-container');
+                if (newAppointments) {
+                    document.getElementById('appointments-container').innerHTML = newAppointments.innerHTML;
+                }
+                
+                // Update stats
+                const newStats = doc.querySelector('#stats-container');
+                if (newStats) {
+                    document.getElementById('stats-container').innerHTML = newStats.innerHTML;
+                }
+                
+                // Update URL without reloading
+                window.history.pushState(null, '', `appointment_history.php?${params.toString()}`);
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Failed to load filtered results. Please try again.');
+            })
+            .finally(() => {
+                document.getElementById('loading-spinner').style.display = 'none';
+                filterBtn.innerHTML = originalBtnText;
+                filterBtn.disabled = false;
+            });
+    });
 
     // Reset filters
     document.getElementById('reset-filters').addEventListener('click', function() {

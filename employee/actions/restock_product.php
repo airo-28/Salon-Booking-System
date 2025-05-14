@@ -9,6 +9,7 @@ if (!isset($_SESSION['user_id'])) {
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $product_id = filter_input(INPUT_POST, 'product_id', FILTER_VALIDATE_INT);
+    $name = filter_input(INPUT_POST, 'name', FILTER_SANITIZE_STRING);
     $quantity = filter_input(INPUT_POST, 'quantity', FILTER_VALIDATE_INT, [
         'options' => ['min_range' => 1]
     ]);
@@ -53,7 +54,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $insert_stmt->execute();
         
         $conn->commit();
-        $_SESSION['alert_message'] = "Product '{$name}' restocked successfully!";
+        $_SESSION['alert_message'] = "Product restocked successfully!";
     } catch (Exception $e) {
         $conn->rollback();
         $_SESSION['error'] = "Error restocking product: " . $e->getMessage();

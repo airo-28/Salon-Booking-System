@@ -23,7 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $stmt->execute();
             
             $conn->commit();
-           $_SESSION['alert_message'] = "Product '{$name}' deleted successfully!";
+           $_SESSION['alert_message'] = "Product deleted successfully!";
         } catch (Exception $e) {
             $conn->rollback();
             $_SESSION['error'] = "Error deleting product: " . $e->getMessage();
