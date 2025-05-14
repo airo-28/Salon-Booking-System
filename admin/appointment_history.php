@@ -70,11 +70,11 @@ try {
 // Stats query with same filters
 $stats_query = "SELECT
                 COUNT(*) as total,
-                SUM(CASE WHEN status = 'Completed' THEN 1 ELSE 0 END) as completed,
-                SUM(CASE WHEN status = 'Cancelled' THEN 1 ELSE 0 END) as cancelled,
-                SUM(CASE WHEN status = 'Approved' THEN 1 ELSE 0 END) as upcoming,
-                SUM(CASE WHEN status = 'Pending' THEN 1 ELSE 0 END) as pending
-                FROM bookings";
+                SUM(CASE WHEN b.status = 'Completed' THEN 1 ELSE 0 END) as completed,
+                SUM(CASE WHEN b.status = 'Cancelled' THEN 1 ELSE 0 END) as cancelled,
+                SUM(CASE WHEN b.status = 'Approved' THEN 1 ELSE 0 END) as upcoming,
+                SUM(CASE WHEN b.status = 'Pending' THEN 1 ELSE 0 END) as pending
+                FROM bookings b";
 
 if (!empty($where)) {
     $stats_query .= " WHERE " . implode(" AND ", $where);
