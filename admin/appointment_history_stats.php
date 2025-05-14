@@ -1,5 +1,5 @@
 <?php
-// This file contains just the stats cards
+include '../db_conn.php';
 ?>
 <div class="row g-3 mb-4">
     <div class="col-xl-3 col-md-6">

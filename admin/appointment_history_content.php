@@ -1,6 +1,10 @@
 <?php
-// This file contains just the appointments table content
+
+include '../db_conn.php';
+
 ?>
+
+
 <div class="table-responsive">
     <table class="table table-hover mb-0">
         <thead class="table-light">
