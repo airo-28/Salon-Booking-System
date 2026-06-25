@@ -6,7 +6,7 @@
   <title>Admin | Gwen's Salon</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap"
     rel="stylesheet">
 
   <style>
@@ -19,24 +19,14 @@
     }
 
     :root {
-      --plum-dark: #5a2a45;
-      /* deep rose background */
-      --plum-mid: #a04f78;
-      /* medium pink */
-      --plum-light: #d989b5;
-      /* soft pink accent */
-
-      --gold: #f4b6d2;
-      /* blush pink */
-      --gold-light: #ffd6e7;
-      /* light pink */
-
-      --cream: #fff6fa;
-      /* pale pink-white */
-      --blush: #ffe6f0;
-
-      --text-on-dark: rgba(255, 246, 250, 0.9);
-      --text-muted: rgba(255, 246, 250, 0.55);
+      --rose: #d6588f;
+      --rose-deep: #b8467a;
+      --rose-light: #f6c9da;
+      --rose-pale: #fdeef4;
+      --white: #ffffff;
+      --ink: #34252e;
+      --ink-soft: rgba(52, 37, 46, 0.55);
+      --ink-faint: rgba(52, 37, 46, 0.32);
     }
 
     html,
@@ -47,135 +37,148 @@
     body {
       font-family: 'Jost', sans-serif;
       font-weight: 300;
-      background-color: var(--plum-dark);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      background: var(--white);
       min-height: 100vh;
-      overflow: hidden;
-      position: relative;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      color: var(--ink);
     }
 
-    /* ── Ambient petal shapes ── */
-    .bg-petal {
-      position: fixed;
-      border-radius: 50% 10% 50% 10%;
-      opacity: 0.06;
-      pointer-events: none;
-    }
-
-    .bg-petal:nth-child(1) {
-      width: 420px;
-      height: 420px;
-      background: var(--plum-light);
-      top: -120px;
-      right: -100px;
-      transform: rotate(25deg);
-    }
-
-    .bg-petal:nth-child(2) {
-      width: 300px;
-      height: 300px;
-      background: var(--gold);
-      bottom: -80px;
-      left: -80px;
-      transform: rotate(-15deg);
-    }
-
-    .bg-petal:nth-child(3) {
-      width: 200px;
-      height: 200px;
-      background: var(--plum-light);
-      bottom: 80px;
-      right: 40px;
-      border-radius: 50%;
-      opacity: 0.05;
-    }
-
-    /* ── Gold divider line ── */
-    .gold-rule {
-      width: 48px;
-      height: 1px;
-      background: var(--gold);
-      margin: 0 auto;
-      opacity: 0.7;
-    }
-
-    /* ── Card ── */
-    .card {
-      position: relative;
-      z-index: 10;
+    /* ── Shell ── */
+    .shell {
       width: 100%;
-      max-width: 400px;
-      margin: 1rem;
-      padding: 48px 44px 44px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(201, 168, 76, 0.22);
-      border-radius: 4px;
-      backdrop-filter: blur(20px);
+      max-width: 960px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 0.82fr 1fr;
+      min-height: 600px;
+      box-shadow: 0 30px 70px -30px rgba(184, 70, 122, 0.25);
+      border-radius: 18px;
+      overflow: hidden;
     }
 
-    /* ── Corner accents ── */
-    .card::before,
-    .card::after {
-      content: '';
+    /* ── Brand panel ── */
+    .brand-panel {
+      position: relative;
+      background: linear-gradient(165deg, var(--rose) 0%, var(--rose-deep) 100%);
+      color: var(--white);
+      padding: 56px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .brand-panel .ring {
       position: absolute;
-      width: 18px;
-      height: 18px;
-      border-color: var(--gold);
-      border-style: solid;
-      opacity: 0.5;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.16);
     }
 
-    .card::before {
-      top: 12px;
-      left: 12px;
-      border-width: 1px 0 0 1px;
+    .brand-panel .ring.r1 {
+      width: 320px;
+      height: 320px;
+      top: -120px;
+      right: -110px;
     }
 
-    .card::after {
-      bottom: 12px;
-      right: 12px;
-      border-width: 0 1px 1px 0;
+    .brand-panel .ring.r2 {
+      width: 220px;
+      height: 220px;
+      bottom: -90px;
+      left: -70px;
+      border-color: rgba(255, 255, 255, 0.12);
     }
 
-    /* ── Header ── */
-    .card-header {
-      text-align: center;
-      margin-bottom: 36px;
+    .brand-top {
+      position: relative;
+      z-index: 2;
     }
 
-    .scissors-icon {
-      display: inline-block;
-      font-size: 22px;
-      color: var(--gold);
-      margin-bottom: 14px;
-      letter-spacing: 6px;
-      opacity: 0.85;
-    }
-
-    .salon-name {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 13px;
-      font-weight: 500;
-      letter-spacing: 0.28em;
+    .brand-eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.32em;
       text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 10px;
-      opacity: 0.85;
+      color: rgba(255, 255, 255, 0.78);
+      margin-bottom: 18px;
     }
 
-    .card-title {
+    .brand-name {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 38px;
-      font-weight: 400;
       font-style: italic;
-      color: var(--cream);
-      line-height: 1.15;
-      margin-bottom: 16px;
+      font-weight: 500;
+      font-size: 52px;
+      line-height: 1.05;
+      letter-spacing: 0.01em;
     }
 
-    /* ── Form ── */
+    .brand-name span {
+      display: block;
+      font-style: normal;
+      font-weight: 400;
+      font-size: 16px;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      margin-top: 10px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .brand-sprig {
+      position: relative;
+      z-index: 2;
+      width: 130px;
+      opacity: 0.92;
+    }
+
+    .brand-foot {
+      position: relative;
+      z-index: 2;
+      font-size: 12px;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.75);
+      letter-spacing: 0.02em;
+    }
+
+    /* ── Form panel ── */
+    .form-panel {
+      background: var(--white);
+      padding: 56px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .form-panel-inner {
+      max-width: 320px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .panel-eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--rose-deep);
+      margin-bottom: 10px;
+    }
+
+    .panel-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30px;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .panel-sub {
+      font-size: 13px;
+      color: var(--ink-soft);
+      margin-bottom: 34px;
+      line-height: 1.5;
+    }
+
+    /* ── Fields ── */
     .field {
       margin-bottom: 22px;
     }
@@ -184,81 +187,86 @@
       display: block;
       font-size: 10px;
       font-weight: 500;
-      letter-spacing: 0.2em;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: var(--gold);
-      opacity: 0.75;
+      color: var(--ink-soft);
       margin-bottom: 8px;
     }
 
     .field input {
       width: 100%;
-      background: rgba(255, 255, 255, 0.05);
-      border: none;
-      border-bottom: 1px solid rgba(201, 168, 76, 0.3);
-      padding: 10px 0;
+      background: var(--rose-pale);
+      border: 1px solid transparent;
+      border-bottom: 2px solid var(--rose-light);
+      border-radius: 6px 6px 0 0;
+      padding: 12px 14px;
       font-family: 'Jost', sans-serif;
       font-size: 15px;
-      font-weight: 300;
-      color: var(--cream);
+      font-weight: 400;
+      color: var(--ink);
       outline: none;
-      transition: border-color 0.25s;
-      border-radius: 0;
+      transition: border-color 0.2s, background 0.2s;
     }
 
     .field input::placeholder {
-      color: var(--text-muted);
+      color: var(--ink-faint);
       font-weight: 300;
     }
 
     .field input:focus {
-      border-bottom-color: var(--gold);
+      border-bottom-color: var(--rose-deep);
+      background: var(--white);
     }
 
     .field input:-webkit-autofill {
-      -webkit-box-shadow: 0 0 0 100px #2e0e2b inset;
-      -webkit-text-fill-color: var(--cream);
-      caret-color: var(--cream);
+      -webkit-box-shadow: 0 0 0 100px var(--rose-pale) inset;
+      -webkit-text-fill-color: var(--ink);
+      caret-color: var(--ink);
     }
 
     /* ── Button ── */
     .btn-wrap {
-      margin-top: 32px;
+      margin-top: 30px;
     }
 
     .btn-login {
       display: block;
       width: 100%;
-      padding: 13px;
-      background: transparent;
-      border: 1px solid rgba(201, 168, 76, 0.55);
+      padding: 14px;
+      background: var(--rose-deep);
+      border: none;
       font-family: 'Jost', sans-serif;
       font-size: 11px;
       font-weight: 500;
-      letter-spacing: 0.22em;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: var(--gold);
+      color: var(--white);
       cursor: pointer;
-      border-radius: 2px;
-      transition: background 0.2s, color 0.2s, border-color 0.2s;
+      border-radius: 7px;
+      transition: background 0.2s, transform 0.1s;
     }
 
     .btn-login:hover {
-      background: rgba(201, 168, 76, 0.12);
-      border-color: var(--gold);
+      background: var(--rose);
     }
 
     .btn-login:active {
       transform: scale(0.99);
     }
 
+    .btn-login:focus-visible,
+    .field input:focus-visible {
+      outline: 2px solid var(--rose-deep);
+      outline-offset: 2px;
+    }
+
     /* ── Footer note ── */
-    .card-footer {
-      margin-top: 28px;
+    .panel-footer {
+      margin-top: 26px;
       text-align: center;
       font-size: 11px;
-      color: var(--text-muted);
-      letter-spacing: 0.05em;
+      color: var(--ink-faint);
+      letter-spacing: 0.04em;
     }
 
     /* ── Modal ── */
@@ -266,7 +274,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.55);
+      background: rgba(52, 37, 46, 0.45);
       z-index: 100;
       align-items: center;
       justify-content: center;
@@ -277,95 +285,160 @@
     }
 
     .modal-box {
-      background: #2a0d27;
-      border: 1px solid rgba(201, 168, 76, 0.25);
-      border-radius: 4px;
-      padding: 36px 32px;
+      background: var(--white);
+      border-radius: 14px;
+      padding: 38px 32px;
       max-width: 340px;
       width: 90%;
       text-align: center;
+      box-shadow: 0 30px 60px -20px rgba(52, 37, 46, 0.35);
     }
 
     .modal-box .modal-icon {
-      font-size: 28px;
-      margin-bottom: 14px;
+      width: 40px;
+      height: 40px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background: var(--rose-pale);
+      color: var(--rose-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
     }
 
     .modal-box h3 {
       font-family: 'Cormorant Garamond', serif;
       font-size: 22px;
-      font-style: italic;
-      color: var(--cream);
+      font-weight: 500;
+      color: var(--ink);
       margin-bottom: 10px;
     }
 
     .modal-box p {
       font-size: 13px;
-      color: var(--text-on-dark);
+      color: var(--ink-soft);
       line-height: 1.6;
-      margin-bottom: 24px;
+      margin-bottom: 26px;
     }
 
     .modal-close {
-      background: transparent;
-      border: 1px solid rgba(201, 168, 76, 0.4);
-      color: var(--gold);
+      background: var(--rose-deep);
+      border: none;
+      color: var(--white);
       font-family: 'Jost', sans-serif;
       font-size: 10px;
       font-weight: 500;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      padding: 10px 28px;
+      padding: 11px 28px;
       cursor: pointer;
-      border-radius: 2px;
+      border-radius: 7px;
       transition: background 0.2s;
     }
 
     .modal-close:hover {
-      background: rgba(201, 168, 76, 0.1);
+      background: var(--rose);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 760px) {
+      body {
+        align-items: flex-start;
+      }
+
+      .shell {
+        grid-template-columns: 1fr;
+        border-radius: 0;
+        min-height: 100vh;
+        box-shadow: none;
+      }
+
+      .brand-panel {
+        padding: 40px 32px 36px;
+      }
+
+      .brand-name {
+        font-size: 40px;
+      }
+
+      .brand-sprig {
+        display: none;
+      }
+
+      .form-panel {
+        padding: 40px 28px 56px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+      }
     }
   </style>
 </head>
 
 <body>
 
-  <div class="bg-petal"></div>
-  <div class="bg-petal"></div>
-  <div class="bg-petal"></div>
+  <div class="shell">
 
-  <div class="card">
+    <!-- Brand panel -->
+    <div class="brand-panel">
+      <div class="ring r1" aria-hidden="true"></div>
+      <div class="ring r2" aria-hidden="true"></div>
 
-    <div class="card-header">
-      <div class="scissors-icon" aria-hidden="true">✦ ✂ ✦</div>
-      <p class="salon-name">Gwen's Salon</p>
-      <h1 class="card-title">Admin Portal</h1>
-      <div class="gold-rule"></div>
+      <div class="brand-top">
+        <p class="brand-eyebrow">Established &amp; trusted</p>
+        <h1 class="brand-name">Gwen's<span>Salon</span></h1>
+      </div>
+
+      <svg class="brand-sprig" viewBox="0 0 130 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M65 150 C 65 110, 65 70, 65 18" stroke="white" stroke-opacity="0.85" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M65 60 C 50 50, 38 40, 30 24" stroke="white" stroke-opacity="0.7" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+        <path d="M65 85 C 82 76, 95 64, 102 48" stroke="white" stroke-opacity="0.7" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+        <path d="M65 110 C 48 104, 34 96, 24 84" stroke="white" stroke-opacity="0.6" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+        <circle cx="65" cy="16" r="6" stroke="white" stroke-opacity="0.85" stroke-width="1.2"/>
+        <circle cx="28" cy="22" r="4" stroke="white" stroke-opacity="0.6" stroke-width="1.1"/>
+        <circle cx="104" cy="46" r="4" stroke="white" stroke-opacity="0.6" stroke-width="1.1"/>
+      </svg>
+
+      <p class="brand-foot">Private portal for stylists and front-desk staff.<br>Sign in with the credentials provided by management.</p>
     </div>
 
-    <form action="process_login.php" method="POST">
-      <div class="field">
-        <label for="username">Username</label>
-        <input type="text" id="username" name="username" placeholder="Enter your username" required
-          autocomplete="username">
-      </div>
-      <div class="field">
-        <label for="password">Password</label>
-        <input type="password" id="password" name="password" placeholder="Enter your password" required
-          autocomplete="current-password">
-      </div>
-      <div class="btn-wrap">
-        <button type="submit" class="btn-login">Sign in</button>
-      </div>
-    </form>
+    <!-- Form panel -->
+    <div class="form-panel">
+      <div class="form-panel-inner">
+        <p class="panel-eyebrow">Admin portal</p>
+        <h2 class="panel-title">Welcome back</h2>
+        <p class="panel-sub">Sign in to manage bookings, staff schedules, and client records.</p>
 
-    <p class="card-footer">Authorized personnel only</p>
+        <form action="process_login.php" method="POST">
+          <div class="field">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" placeholder="Enter your username" required
+              autocomplete="username">
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Enter your password" required
+              autocomplete="current-password">
+          </div>
+          <div class="btn-wrap">
+            <button type="submit" class="btn-login">Sign in</button>
+          </div>
+        </form>
+
+        <p class="panel-footer">Authorized personnel only</p>
+      </div>
+    </div>
 
   </div>
 
   <!-- Error Modal -->
   <div class="modal-overlay" id="errorModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-box">
-      <div class="modal-icon" aria-hidden="true">✦</div>
+      <div class="modal-icon" aria-hidden="true">!</div>
       <h3 id="modalTitle">Something went wrong</h3>
       <p id="errorMessage">An unexpected error occurred.</p>
       <button class="modal-close"
