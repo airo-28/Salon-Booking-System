@@ -5,28 +5,42 @@
   <meta charset="UTF-8">
   <title>Admin | Gwen's Salon</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap"
+    rel="stylesheet">
 
   <style>
-    *, *::before, *::after {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
     :root {
-      --plum-dark:  #2e0e2b;
-      --plum-mid:   #5c1f57;
-      --plum-light: #8b3d84;
-      --gold:       #c9a84c;
-      --gold-light: #e8cg80;
-      --cream:      #fdf6f0;
-      --blush:      #f5e0ec;
-      --text-on-dark: rgba(253, 246, 240, 0.88);
-      --text-muted:   rgba(253, 246, 240, 0.5);
+      --plum-dark: #5a2a45;
+      /* deep rose background */
+      --plum-mid: #a04f78;
+      /* medium pink */
+      --plum-light: #d989b5;
+      /* soft pink accent */
+
+      --gold: #f4b6d2;
+      /* blush pink */
+      --gold-light: #ffd6e7;
+      /* light pink */
+
+      --cream: #fff6fa;
+      /* pale pink-white */
+      --blush: #ffe6f0;
+
+      --text-on-dark: rgba(255, 246, 250, 0.9);
+      --text-muted: rgba(255, 246, 250, 0.55);
     }
 
-    html, body {
+    html,
+    body {
       height: 100%;
     }
 
@@ -49,22 +63,31 @@
       opacity: 0.06;
       pointer-events: none;
     }
+
     .bg-petal:nth-child(1) {
-      width: 420px; height: 420px;
+      width: 420px;
+      height: 420px;
       background: var(--plum-light);
-      top: -120px; right: -100px;
+      top: -120px;
+      right: -100px;
       transform: rotate(25deg);
     }
+
     .bg-petal:nth-child(2) {
-      width: 300px; height: 300px;
+      width: 300px;
+      height: 300px;
       background: var(--gold);
-      bottom: -80px; left: -80px;
+      bottom: -80px;
+      left: -80px;
       transform: rotate(-15deg);
     }
+
     .bg-petal:nth-child(3) {
-      width: 200px; height: 200px;
+      width: 200px;
+      height: 200px;
       background: var(--plum-light);
-      bottom: 80px; right: 40px;
+      bottom: 80px;
+      right: 40px;
       border-radius: 50%;
       opacity: 0.05;
     }
@@ -97,17 +120,22 @@
     .card::after {
       content: '';
       position: absolute;
-      width: 18px; height: 18px;
+      width: 18px;
+      height: 18px;
       border-color: var(--gold);
       border-style: solid;
       opacity: 0.5;
     }
+
     .card::before {
-      top: 12px; left: 12px;
+      top: 12px;
+      left: 12px;
       border-width: 1px 0 0 1px;
     }
+
     .card::after {
-      bottom: 12px; right: 12px;
+      bottom: 12px;
+      right: 12px;
       border-width: 0 1px 1px 0;
     }
 
@@ -238,14 +266,16 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.55);
+      background: rgba(0, 0, 0, 0.55);
       z-index: 100;
       align-items: center;
       justify-content: center;
     }
+
     .modal-overlay.show {
       display: flex;
     }
+
     .modal-box {
       background: #2a0d27;
       border: 1px solid rgba(201, 168, 76, 0.25);
@@ -255,10 +285,12 @@
       width: 90%;
       text-align: center;
     }
+
     .modal-box .modal-icon {
       font-size: 28px;
       margin-bottom: 14px;
     }
+
     .modal-box h3 {
       font-family: 'Cormorant Garamond', serif;
       font-size: 22px;
@@ -266,12 +298,14 @@
       color: var(--cream);
       margin-bottom: 10px;
     }
+
     .modal-box p {
       font-size: 13px;
       color: var(--text-on-dark);
       line-height: 1.6;
       margin-bottom: 24px;
     }
+
     .modal-close {
       background: transparent;
       border: 1px solid rgba(201, 168, 76, 0.4);
@@ -286,6 +320,7 @@
       border-radius: 2px;
       transition: background 0.2s;
     }
+
     .modal-close:hover {
       background: rgba(201, 168, 76, 0.1);
     }
@@ -310,11 +345,13 @@
     <form action="process_login.php" method="POST">
       <div class="field">
         <label for="username">Username</label>
-        <input type="text" id="username" name="username" placeholder="Enter your username" required autocomplete="username">
+        <input type="text" id="username" name="username" placeholder="Enter your username" required
+          autocomplete="username">
       </div>
       <div class="field">
         <label for="password">Password</label>
-        <input type="password" id="password" name="password" placeholder="Enter your password" required autocomplete="current-password">
+        <input type="password" id="password" name="password" placeholder="Enter your password" required
+          autocomplete="current-password">
       </div>
       <div class="btn-wrap">
         <button type="submit" class="btn-login">Sign in</button>
@@ -331,7 +368,8 @@
       <div class="modal-icon" aria-hidden="true">✦</div>
       <h3 id="modalTitle">Something went wrong</h3>
       <p id="errorMessage">An unexpected error occurred.</p>
-      <button class="modal-close" onclick="document.getElementById('errorModal').classList.remove('show')">Dismiss</button>
+      <button class="modal-close"
+        onclick="document.getElementById('errorModal').classList.remove('show')">Dismiss</button>
     </div>
   </div>
 
@@ -342,9 +380,9 @@
 
       if (error) {
         const messages = {
-          emptyfields:     'Username and password are both required to continue.',
+          emptyfields: 'Username and password are both required to continue.',
           invalidpassword: 'That password doesn\'t match our records. Please try again.',
-          nouser:          'No admin account was found with that username.'
+          nouser: 'No admin account was found with that username.'
         };
 
         const msg = messages[error] || 'An unknown error occurred. Please try again.';
@@ -361,4 +399,5 @@
   </script>
 
 </body>
+
 </html>
